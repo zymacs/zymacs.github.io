@@ -1,9 +1,5 @@
 ---
 title: ''
-menu: 
-  main:
-    name: MicroBlog
-    weight: 6
 sidebar: false
 ---
 

@@ -16,18 +16,13 @@ I am Keith Henry Nambale.
 I am an Embedded Systems Engineer.
 
 *** My content distribution channels
-- [[https://www.youtube.com/@zymacs][Youtube]]
-- [[https://www.instagram.com/devo.psbro/][Instagram]]
-- [[https://medium.com/@zymacs][Medium]]
-- [[https://hackernoon.com/u/zymacs][Hackernoon]]
-- [[https://dev.to/zymacs][Dev.to]]
+- This site
 
 If contacting me for anything urgent, please reach out  via any one of the following means
 and I will make sure to get to you soonest:
 
 - Email : [[0nkzhmhoq@mozmail.com][zymacs@zmail.com]] (Click to get email)
 - IRC : zymacs_off OR zymacs on freenode
-- [[https://bsky.app/profile/zymacs.bsky.social][Bluesky]]
 
 My public key is right [[/media/pubkey.asc][here]].
 

@@ -2,10 +2,6 @@
 title: ''
 page_type:
  - gallery
-menu:
-  main:
-   name: "Photo Gallery"
-   weight: 7
 authorbox: false
 sidebar: false
 draft: false

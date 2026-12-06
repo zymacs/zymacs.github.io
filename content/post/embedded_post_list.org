@@ -1,0 +1,47 @@
+---
+title: "Blinking_led"
+date: 2026-11-19T12:42:04+03:00
+draft: true
+---
+
+- Embedded systems: an overview
+  - Computer Memory
+  - Comp architecture and digital logic
+    - Clocks
+    - Registers
+    - Flipflops
+    - Multiplexers, decoders
+  - Digital logic
+  - ADC and DAC
+  - Timers
+  - PWM
+  - Interrupts
+  - Communication protocols
+    - UART
+    - SPI
+    - I2C
+  - Embedded C
+    - Memory analysis
+    - Debugging
+    - Automating builds with make
+    - Avrdude 
+  - RTOS
+- Instrumentation
+  - Oscilloscope
+  - Voltimeter
+  - Signal generator
+  - Signal analyzer?
+  - Breadboard
+- The arduino uno (with atmega328p) overview
+  - Datadirection registers
+  - Port Place holders
+  - IC capabilities
+- Setting bits, toggling bits, disabling bits
+- Prepping atmega328p for bare metal programming
+- Interfacing with a 7 segment display
+- Interfacing with 4*7 segment display
+- Interfacing with 16*2 LCD display
+  - 8 bit mode
+  - 4 bit mode
+  - Creating custom characters
+- Interfacing with membrane keyboard
