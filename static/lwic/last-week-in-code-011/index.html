@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LWIC E011 · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+  <a href="/bio/about/">about</a>
+  <a href="/bio/cv/">cv</a>
+  <a href="/now/">now</a>
+</nav>
+<main>
+<header>
+  <h1>LWIC E011</h1>
+  <p class="meta">
+    created 2026-07-06 · modified 2026-07-06
+    
+    
+    
+    <br>tags: <a href="/tags/lwic/">Lwic</a>
+  </p>
+</header>
+<aside><nav id="TableOfContents">
+<ul>
+<li><a href="#headline-1">Building a local search engine based on the paper : <em>The Anatomy of a large-scale hypertextual web search engine.</em></a>
+</li>
+<li><a href="#headline-2">What you will gain</a>
+</li>
+<li><a href="#headline-3">My motivation</a>
+</li>
+<li><a href="#headline-4">Current position</a>
+</li>
+<li><a href="#headline-5">An alternative to search engines</a>
+<ul>
+<li><a href="#headline-6">Manual search</a>
+</li>
+<li><a href="#headline-7">Indices</a>
+</li>
+</ul>
+</li>
+<li><a href="#headline-8">Closing</a>
+<ul>
+<li><a href="#headline-9">Summary (Part 1/10)</a>
+</li>
+<li><a href="#headline-10">In the next episode (Part 2/10)</a>
+</li>
+</ul>
+</li>
+<li><a href="#headline-11">Relevant resources</a>
+</li>
+</ul>
+</nav></aside>
+<article>
+<p>
+ …. Relocated and it&#39;s taken me for ever to settle in
+but here I am. Left my computer cable behind and it has no battery so that&#39;s kept me back
+for a while among other reasons. I&#39;m typing this out on a 13 year old Surface Tablet <em>running Debian 12</em>. Yes, Linux on
+a Microsoft tab. Any how, straight to business.</p>
+<div id="outline-container-headline-1" class="outline-4">
+<h4 id="headline-1">
+Building a local search engine based on the paper : <em>The Anatomy of a large-scale hypertextual web search engine.</em>
+</h4>
+<div id="outline-text-headline-1" class="outline-text-4">
+<p>
+In the next 10 weeks we&#39;ll build a search engine.
+We shall extract theory from the Google paper (The anatomy of a large scale
+hypertextual search engine). It&#39;s the paper based
+on which the earliest version of Google was built.</p>
+<p>
+I am hoping by the end of week 20 we shall have
+the MVP. This shall be fun. Or, I hope it will be.</p>
+</div>
+</div>
+<div id="outline-container-headline-2" class="outline-4">
+<h4 id="headline-2">
+What you will gain
+</h4>
+<div id="outline-text-headline-2" class="outline-text-4">
+<p>Just so to share in my excitement about the project, I thought this section was necessary.</p>
+<p>
+Most of what we&#39;ll be covering in this project is applicable to many areas outside building
+search engines. We&#39;ll essentially be covering an Information Retrieval course project. We&#39;ll learn
+about inverted indexing , vector space &amp; idf/bm25 for more search result precision, real world
+applications of graph theory (nodes <code class="verbatim">= urls, edges =</code> links). Since I aim to possibly
+scale this to more than just one user, we&#39;ll look also at some systems engineering concpepts.
+We&#39;ll look at caching anc compression, latency and other techniques to save space like
+document sharding. Also, if you follow along, you will have a good portfolio project that
+proves you understand all it takes to build a search engine.</p>
+</div>
+</div>
+<div id="outline-container-headline-3" class="outline-4">
+<h4 id="headline-3">
+My motivation
+</h4>
+<div id="outline-text-headline-3" class="outline-text-4">
+<p>I have for long wanted to build a search engine
+of my own and already have a similar project running.
+I thought this might be some means to make it
+so I see myself through to the end of the project.</p>
+</div>
+</div>
+<div id="outline-container-headline-4" class="outline-4">
+<h4 id="headline-4">
+Current position
+</h4>
+<div id="outline-text-headline-4" class="outline-text-4">
+<p>My first approach (before the paper that is) was
+discovering what problems I had to solve while building a local search engine as well as I knew how.
+But I guess I am going to change that a little. Solve the
+challenges listed in the paper then any others after.</p>
+<p>
+I&#39;d recommend that if you are following, you get a copy
+of the paper  (link at the bottom) and read through
+it yourself as there&#39;s parts I think ain&#39;t so relevant
+to this 10 week project. Maybe relevant in future
+projects. Section 1.3.2 for example.</p>
+<p>
+We&#39;ll be covering as much as I can in a single post
+every week.</p>
+</div>
+</div>
+<div id="outline-container-headline-5" class="outline-4">
+<h4 id="headline-5">
+An alternative to search engines
+</h4>
+<div id="outline-text-headline-5" class="outline-text-4">
+<p>
+What do search engines do? Conceptually that is. The concept of search applies way beyond the internet.
+The same principles behind efficient document look up on the internet apply to document look up on
+a local machine. Search engines simply do that: help return relevant results from some given search
+space based on some given query.</p>
+<p>
+Now let&#39;s look at alternatives to search engines. Or, alternative ways to find documents on a computer.</p>
+<div id="outline-container-headline-6" class="outline-5">
+<h5 id="headline-6">
+Manual search
+</h5>
+<div id="outline-text-headline-6" class="outline-text-5">
+<p>
+This is the default. If you navigate your File system with commands &#39;ls, cd&#39; like I currently do,
+this is what you are using. You manually look through folder structure for what you need.
+But this has problems</p>
+<p>
+<strong>The problems with manual search</strong></p>
+<p>
+You have to remember where every thing is. You have to keep track of names
+in your head. This definitely does not scale well as search space grows. If we are talking about an internet for
+instance, imagine how it would be if you had to memorize all websites. If you had to know what the exact location
+is that had results relevant to your query.That would have been a lot of work. As a solution to that we have
+indices.</p>
+</div>
+</div>
+<div id="outline-container-headline-7" class="outline-5">
+<h5 id="headline-7">
+Indices
+</h5>
+<div id="outline-text-headline-7" class="outline-text-5">
+<p>Here you maintain a list of names each mapping to a perticular resource.
+For instance, we&#39;d have a script that runs through a target search space, generates
+key words and for each key word a mapping for all locations where it&#39;s included.
+An index is something of a TOC for the web, if I may over simplify. These can
+be created either manually or automatically. Manually created indices map nicely
+to book TOC&#39;s. They are however hard to maintain. Source names change. Sources are
+many. One&#39;s TOC is only good for them (that is, a given TOC may not contain sources relevant to
+generate certain results about esoteric topics).</p>
+<p>
+Also, results based on key word to source index mappings could be irrelevant to the search query.
+Generating results that contextualize the search query needs more than manually maintained indices.</p>
+<p>
+More sophisticated indices (as I hope we shall look at) are how modern search engines filter and sort
+results to show at the top what you are most likely interested in.</p>
+<p>
+We shall talk more about this when we look at result optimization.</p>
+<p>
+I usually work only on personal projects but thought this could be an opportunity to build for
+scale so that will be put into consideration. Building a fast search engine , local or for the internet
+is no trivial task. Building one that will be used by thousands of people needs even more work.
+We shall have to deal with efficient document storage both for the documents (local search engine) and
+the index.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-headline-8" class="outline-4">
+<h4 id="headline-8">
+Closing
+</h4>
+<div id="outline-text-headline-8" class="outline-text-4">
+<p>This episode of the 10 week series is the intro. A short summary of what we covered follows below:</p>
+<div id="outline-container-headline-9" class="outline-5">
+<h5 id="headline-9">
+Summary (Part 1/10)
+</h5>
+<div id="outline-text-headline-9" class="outline-text-5">
+<ul>
+<li>Alternatives to search engines and their downsides</li>
+<li>Indices (Manual and Auto generated)</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-headline-10" class="outline-5">
+<h5 id="headline-10">
+In the next episode (Part 2/10)
+</h5>
+<div id="outline-text-headline-10" class="outline-text-5">
+<ul>
+<li>Briefly on information retrieval (A course relevant to building search engines)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-headline-11" class="outline-4">
+<h4 id="headline-11">
+Relevant resources
+</h4>
+<div id="outline-text-headline-11" class="outline-text-4">
+<ul>
+<li>Information retrieval (see youtube)</li>
+<li><a href="https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/">The anatomy of a large scale hypertextual web search engine</a></li>
+</ul>
+<p>
+<em>Lwic is a name I&#39;d like to retain. the new series content however does not align well with the name. Maybe I could talk about
+what I covered the previous week for some given project, say the current one for instance. We&#39;ll see about that in the next.</em></p>
+<p>
+Ayt…
+See you in E012.</p>
+</div>
+</div>
+</article>
+</main>
+</body>
+</html>

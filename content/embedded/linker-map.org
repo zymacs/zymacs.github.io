@@ -1,0 +1,24 @@
+#+title: Reading a linker map without fear
+#+description: Where your flash and RAM actually went, section by section.
+#+date: 2026-12-05
+#+lastmod: 2026-12-05
+#+tags[]: embedded firmware
+#+aliases[]: /embedded/posts/linker-map.html
+
+The linker map tells you where every byte of your firmware landed. Most people only open it when the build fails.
+
+* What to look for
+- ~.text~ is code and constants in flash.
+- ~.data~ is initialized variables, stored in flash and copied to RAM at boot.
+- ~.bss~ is zeroed RAM.
+
+* Find the big symbols
+#+begin_src sh
+arm-none-eabi-nm --size-sort -S firmware.elf | tail -n 10
+#+end_src
+
+See the [[https://sourceware.org/binutils/docs/ld/][GNU ld manual]] for the full syntax. *Check this after every dependency update.*
+
+-----
+
+*See also:* [[/embedded/why-your-adc-readings-jump][Why your ADC readings jump]]
