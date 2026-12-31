@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a permutation · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>What is a permutation</h1>
+  <p class="meta">
+    created 2026-06-18 · modified 2026-06-18
+    
+    
+    
+    <br>tags: <a href="/tags/maths/">Maths</a>
+  </p>
+</header>
+
+<article><p>
+In a previous post I wrote about what a factorial is. Its the number of ways n distinct
+positions can be filled. Or, the number of ways n distinct elements can be arranged in
+n distinct positions.</p>
+<p>
+Now the permutation. The number of elements is more than the number of positions to be filled
+or vice versa. If given 6 distinct elements, we need to find out how many ways
+we can fill up 4 distinct positions, that is a permutation.</p>
+<p>
+The problem is similar to the factorial but in this case we only care about 4 of the 6
+elements. The factorial solution only works when the number of positions to be filled
+coincides with the number of elements to fill up the positions. Otherwise, we need
+a different formula.</p>
+<p>
+So we find the number of ways to distinctly fill 6 positions. Then from that
+we take off the number of ways to fill 2 positions. Since filling 6 evaluates
+to 6x5x4x3x2x1 but we only care about the first four positions. The trailing (2x1) is cut
+off by dividing 6! by (6-4)!.</p>
+<p>
+The formula hence becomes:</p>
+<div class="src src-math">
+<pre tabindex="0"><code class="language-math" data-lang="math">  P(n,r) = n!/(n-r)!</code></pre>
+</div>
+<p>
+Where n is the total number of slots to fill or the total number of elements and r
+is what number out of the total we shall be working with.</p>
+<p>
+Some interesting applications of permutations</p>
+<ul>
+<li>Binomial theorem (Pascal&#39;s triangle)</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

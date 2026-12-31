@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gitignore files · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>Gitignore files</h1>
+  <p class="meta">
+    created 2026-04-17 · modified 2026-04-17
+    
+    
+    
+    <br>tags: <a href="/tags/git/">Git</a>, <a href="/tags/development/">Development</a>
+  </p>
+</header>
+<aside><nav id="TableOfContents">
+<ul>
+<li><a href="#rules-we-shall-look-at-in-this-article.">Rule&#39;s we shall look at in this article.</a>
+</li>
+<li><a href="#rules-summary-tldr">Rules Summary (TLDR)</a>
+</li>
+</ul>
+</nav></aside>
+<article>
+<p>
+So I&#39;ve been trying to make my way through
+<a href="https://git-scm.com/book/en/v2">Progit</a>. I have accumulated a whole
+lot of information so far and I was afraid for how not so often I used
+it. That I was going to forget it all. Hence my decision to share some
+of that with you, and with my future self.</p>
+<p>
+In this post we&#39;ll look at something you probably have never read about
+in isolation, gitignore files.</p>
+<p>
+<em>If you want to just look at a summary of what rules you can use for
+creating your files, there&#39;s one at the very end of this article</em></p>
+<p>
+Okay. Gitignore files hold entries for all information you would like to
+keep untracked. That could be temporary files, or database files (say
+sqlite3 files) or something else. In git, they are located in the repo&#39;s
+base directory. They exist under the name <code class="verbatim">.gitignore</code>. Creating a new
+repo does not auto create a &#39;.gitignore&#39; file so you have to create it
+yourself.</p>
+<div class="src src-sh">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>touch .gitignore</span></span></code></pre></div>
+</div>
+<p>
+Rules in a .gitignore file are applied recursively to all files and
+subdirectories in the same folder as the file. Blank lines have no
+effect and can be used as separators for that reason. Lines starting
+with <code class="verbatim">#</code> are treated as comments. We&#39;ll look at some special characters
+(<code class="verbatim">/</code>, <code class="verbatim">*</code>). Ecaping any can be done by prepending it with <code class="verbatim">\</code>. Also, you
+could have multiple .gitignore files, but let&#39;s keep that for
+<a href="https://learning-ocean.com/tutorials/git/managing-large-repositories-multiple-gitignore-files/">another
+article</a>. Let&#39;s call the entries in a .gitignore file rules from now
+on. Here&#39;s a sample rules file that includes what I think will be the
+commonest usecases you&#39;ll come to need.</p>
+<div id="outline-container-rules-we-shall-look-at-in-this-article." class="outline-4">
+<h4 id="rules-we-shall-look-at-in-this-article.">
+Rule&#39;s we shall look at in this article.
+</h4>
+<div id="outline-text-rules-we-shall-look-at-in-this-article." class="outline-text-4">
+<pre class="example">
+a
+a/
+*.ext
+!lib.ext
+a/*.txt
+a/**/*.txt
+*.[oa]
+/a
+*/a/*.txt
+**/a/*.txt
+</pre>
+<p>
+Before anything, for a folder to be tracked, it should have at least a
+file. Any folder that does not have at least a file or a sub directory
+with one will not be tracked. This does not need any .gitignore rule to
+be true. We&#39;ll also assume the .gitignore file above is in the repo&#39;s
+root or base directory.</p>
+<p>
+Okay, so first rule matches all files and directories whose name is
+exactly &#39;a&#39;. This rule is applied recursively in the the folder
+<code class="verbatim">rootdirectory</code>. All folders named &#39;a&#39; that have files in them won&#39;t be
+tracked. All files named &#39;a&#39; located anywhere in the repo won&#39;t be
+tracked. Anything in a folder named &#39;a&#39; by implication, won&#39;t be
+tracked.</p>
+<p>
+Now how about if I only want to not track directories named &#39;a&#39;. That&#39;s
+the second rule <code class="verbatim">a/</code>. Adding a forward slash to a name pattern tells git
+to ignore only matching directories, and not files. So to match only
+directories with some name pattern, you&#39;d have to append a forward slash
+to it.</p>
+<p>
+Git also supports globbing patterns. For instance , the rule ,=*.ext=,
+ignores all files (and directories but I wonder why a directory would
+have that name) ending in <code class="verbatim">.ext</code> in a repo. The seventh rule <code class="verbatim">*.[oa]</code>
+ignores all files endign with characters &#39;o&#39; or &#39;a&#39;. So both
+<em>&#39;/somedir/bo.a&#39;</em> and <em>&#39;gop.o</em>&#39;/ would have been ignored by this rule.</p>
+<p>
+Now you could run into times when you want to have exceptions for your
+rules. And Git supports that too. In the fourth rule <code class="verbatim">!lib.ext</code>, right
+after <code class="verbatim">*.ext</code>, the &#39;!&#39; at the start tells git to make an exception for
+the file &#39;lib.ext&#39; to any rule that would ignore it. From the sample
+ruleset, Git knows to ignore all files ending in &#39;.ext&#39; but also to
+include &#39;lib.ext&#39;.</p>
+<p>
+What if you don&#39;t some rule to be applied recursively? You could prepend
+the rule with a forward slash. The rule <code class="verbatim">/a</code> only applies to the files
+and directories in the same location as the .gitignore file called &#39;a&#39;.
+Appending a forward slash to this rule <code class="verbatim">/a/</code> means ignoring only folders
+named &#39;a&#39; but applying this rule only in the same folder as the
+&#39;.gitignore&#39; file.</p>
+<p>
+How about ignoring all files and or directories matching a certain
+pattern under some directory located elsewhere than in the root
+directory? That&#39;s what&#39;s applied in the rule <code class="verbatim">a/*.txt</code>. It ignores all
+files (or folders) with the names ending in <code class="verbatim">.txt</code> that are directly
+under folders named <code class="verbatim">a/</code>. But there&#39;s a caveat! It only does this if the
+pattern&#39;s root folder , <code class="verbatim">a</code> for this example, is in the root directory.
+Say <code class="verbatim">rootdirectory/a</code>. To apply this to folders one level deep, say
+<code class="verbatim">rootdirectory/b/a</code>, it&#39;d have to change to <code class="verbatim">*/a/*.txt</code>. The <code class="verbatim">*</code> char
+would match anything in the root directory (but a forward slash) then
+the pattern <code class="verbatim">a/*.txt</code>. Say,</p>
+<pre class="example">
+rootdirectory/somedir/a/file.txt
+</pre>
+<p>
+It however wouldn&#39;t match <code class="verbatim">rootdirectory/somedir/anotherdir/a/file.txt</code>.
+For unrestricted depth, we&#39;d apply</p>
+<pre class="example">
+**/a/*.txt
+</pre>
+<p>
+From this we can see that Git applies all rules relative to the root
+directory.</p>
+<p>
+Here&#39;s another sample rule to match all files ending in <code class="verbatim">.txt</code> at any
+depth in any a directory named <code class="verbatim">a</code> located at the project&#39;s root.</p>
+<pre class="example">
+a/**/*.txt
+</pre>
+<p>
+You can mix these rule formations and do make all sorts of interesting
+rulesets but why would you do that? To have fun? Anyways.</p>
+<p>
+Lastly, on templates. So there&#39;s a whole lot of &#39;.gitignore&#39; templates
+out there for different kinds of projects. Pre written rules ready for
+you to copy and paste into your <code class="verbatim">.gitignore.</code>. And that&#39;s a good thing.
+It probably saves time that&#39;d be taken writing your own. Or helps you
+include patterns you could otherwise have forgotten.</p>
+<p>
+But personally, I maintain a single .gitignore template. Keep adding to
+it all sorts of patterns for files and folders I tend to ignore (and
+that could include online templates too but I haven&#39;t sourced from any
+online templates before.). Then I have means to auto populate every
+project&#39;s .gitignore from the same global file.</p>
+<p>
+And here&#39;s what&#39;s interesting, I ignore my <code class="verbatim">.gitignore</code> too! I mean, I
+might be ignoring certain things I don&#39;t want folk to know am ignoring..
+so..</p>
+<p>
+Anyways, that&#39;s a whole lot on such a small topic. So let&#39;s have the
+summary. Just in case you skipped to the end.</p>
+</div>
+</div>
+<div id="outline-container-rules-summary-tldr" class="outline-3">
+<h3 id="rules-summary-tldr">
+Rules Summary (TLDR)
+</h3>
+<div id="outline-text-rules-summary-tldr" class="outline-text-3">
+<ul>
+<li>Recursively ignoring all files and folders whose names match some
+pattern <code class="verbatim">a</code></li>
+</ul>
+<pre class="example">
+a
+</pre>
+<ul>
+<li>Recursively ignoring only folders whose names match some pattern <code class="verbatim">a</code></li>
+</ul>
+<pre class="example">
+a/
+</pre>
+<ul>
+<li>Ignoring all files and folders whose names match some pattern <code class="verbatim">a</code> that
+are located in the root directory</li>
+</ul>
+<pre class="example">
+/a
+</pre>
+<ul>
+<li>Ignoring all files in directory named <code class="verbatim">a</code> that&#39;s located one level
+deep below the root directory say root is <code class="verbatim">/</code> and we want to ignore
+<code class="verbatim">a</code> in <code class="verbatim">/b/a/somefiles</code>.</li>
+</ul>
+<pre class="example">
+*/a
+</pre>
+<ul>
+<li>Ignoring all files and folders located any number of levels deep below
+the root directory say ignoring <code class="verbatim">a</code> in <code class="verbatim">/b/c/a/somefiles</code>.</li>
+</ul>
+<pre class="example">
+**/a
+</pre>
+<p>
+With the building blocks and conceptual understanding from this article,
+I&#39;m sure there&#39;s not much extra that you&#39;ll need. But when you do, you
+can look at <code class="verbatim">man gitignore</code>.</p>
+<p>
+I sure do hope this helped somehow. See you in the next one and… HAPPY
+HACKING.</p>
+</div>
+</div>
+</article>
+</main>
+</body>
+</html>

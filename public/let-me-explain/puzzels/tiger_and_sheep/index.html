@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q2 BT: Tiger and Sheep · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>Q2 BT: Tiger and Sheep</h1>
+  <p class="meta">
+    created 2026-05-20 · modified 2026-05-20
+    
+    
+    
+    <br>tags: <a href="/tags/brain_teasers/">Brain_teasers</a>
+  </p>
+</header>
+<aside><nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#question-statement">Question statement</a></li>
+        <li><a href="#assumptions">Assumptions</a></li>
+        <li><a href="#solution-and-explanation">Solution and explanation</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></aside>
+<article><p>Brain teaser number two from  the book <a href="https://www.amazon.com/Practical-Guide-Quantitative-Finance-Interviews/dp/1438236662">&ldquo;A Practical
+Guide to Quantitative Finance Interviews&rdquo;</a> by Zhou Xinfeg.</p>
+<h3 id="question-statement">Question statement</h3>
+<blockquote>
+<blockquote>
+<blockquote>
+</blockquote>
+</blockquote>
+<p>One hundred tigers and one sheep are put on a magic island that only has grass. Tigers
+can eat grass, but they would rather eat sheep. Assume:
+<strong>(A). Each time only one tiger can eat one sheep, and that tiger itself will become a sheep after it eat
+the sheep.</strong>
+<strong>(B). All tigers are smart and perfectly rational and they want to survive. So will the sheep be
+eaten?</strong></p>
+<blockquote>
+<blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<h3 id="assumptions">Assumptions</h3>
+<ol>
+<li>Each time only one tiger can eat sheep.</li>
+<li>A tiger will become a sheep after it eats the sheep.</li>
+<li>All tigers are smart and perfectly rational: They want to survive.</li>
+<li>The tiger that eats a sheep its the whole sheep. There is no &ldquo;meat sharing&rdquo;.</li>
+<li>Tigers have two food sources: grass and sheep.</li>
+</ol>
+<h3 id="solution-and-explanation">Solution and explanation</h3>
+<p>The question is if the sheep will be eaten. Lets reduce make it simpler by reducing the number
+of tigers down to one.</p>
+<p><em>1 tiger, 1 sheep</em></p>
+<p>It&rsquo;ll definitely eat the sheep. There&rsquo;s no fear that after it becomes a sheep, itll be
+eaten. There won&rsquo;t be tigers left to do that after it turns.</p>
+<p><em>2 tigers, 1 sheep</em></p>
+<p>The sheep won&rsquo;t be eaten since each will be afraid they&rsquo;d be next in line for being eaten
+by the tiger that does not turn into a sheep.</p>
+<p><em>3 tigers, 1 sheep</em></p>
+<p>The sheep will be eaten. One tiger will eat the sheep well knowing the remaining two won&rsquo;t dare to eat it. From the previous example we know that in a scenario where there&rsquo;s two tigers and 1 sheep the sheep ain&rsquo;t eaten for the previously provided explanation.</p>
+<p><em>4 tigers, 1 sheep</em></p>
+<p>The sheep will stay alive. All tigers will be afraid of becoming the sheep that will certainly
+be eaten as per the reasons stated in the 3 tigers, 1 sheep scenario.</p>
+<p><em>The pattern</em></p>
+<p>Whenever there&rsquo;s an even number of tigers, the sheep is safe. Otherwise, the sheep gets eaten.</p>
+<p>That&rsquo;s it for this one.</p>
+</article>
+</main>
+</body>
+</html>

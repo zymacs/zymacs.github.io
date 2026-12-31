@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modding Alacritty · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>Modding Alacritty</h1>
+  <p class="meta">
+    created 2026-05-03 · modified 2026-05-03
+    
+    
+    
+    <br>tags: <a href="/tags/ricing/">Ricing</a>, <a href="/tags/configs/">Configs</a>
+  </p>
+</header>
+<aside><nav id="TableOfContents">
+<ul>
+<li><a href="#section"></a>
+</li>
+<li><a href="#extras">Extras</a>
+</li>
+<li><a href="#closing">Closing</a>
+</li>
+<li><a href="#refs-and-sources">Refs and Sources</a>
+</li>
+</ul>
+</nav></aside>
+<article>
+<p>
+If something in my surroundings looks too good I can&#39;t stop thinking how
+to make it look better. Maybe its ADHD but that&#39;s thrown around too much
+these days its hard to tell who&#39;s just making things up. But anyways. I
+looked into modding my alacritty terminal just out of curiosity. I have
+been using it as it was out of the box for a while. But I felt bored and
+thought modding it would be a good pass time.</p>
+<p>
+Here&#39;s what I learnt.</p>
+<ul>
+<li><strong>Config location</strong></li>
+</ul>
+<p>Alacritty configs are placed at one of the following locations (
+<em>organized by order in which alacritty searches for them</em> )</p>
+<div class="src src-txt">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>- $XDG_CONFIG_HOME/alacritty/alacritty.toml
+</span></span><span style="display:flex;"><span>- $XDG_CONFIG_HOME/alacritty.toml
+</span></span><span style="display:flex;"><span>- $HOME/.config/alacritty/alacritty.toml
+</span></span><span style="display:flex;"><span>- $HOME/.alacritty.toml
+</span></span><span style="display:flex;"><span>- /etc/alacritty/alacritty.toml</span></span></code></pre></div>
+</div>
+<p>
+I had none so I had to create one. Turns out installing alacritty does
+not auto create a config file.</p>
+<div id="outline-container-section" class="outline-3">
+<h3 id="section">
+
+</h3>
+<div id="outline-text-section" class="outline-text-3">
+<ul>
+<li>
+<p><strong>Theme Configuration</strong></p>
+<ul>
+<li>Method 1: Paste your theme-config in a config file at one of the
+above specified locations.</li>
+<li>
+<p>Method 2: Installing AUR theme package.</p>
+<ul>
+<li>Install alacritty-theme-git from the aur with
+<code class="verbatim">yay -S alacritty-theme-git</code>.</li>
+<li>Add path to your preferred theme to the config section
+general.yaml</li>
+</ul>
+<pre class="example">
+ ``` yaml 
+   [general]
+   import = [&#34;/usr/share/alacritty/themes/your_theme.toml&#34;]
+</pre>
+<p>
+```</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Font configuration</strong></p>
+<ul>
+<li>My font looks a bit like its Monospace. <code class="verbatim">fc-match</code> says its Free
+Sans. But
+<a href="https://alacritty.org/config-alacritty.html">alacritty</a>&#39;s
+configuration page says its <code class="verbatim">monospace regular</code> so I guess thats
+what it is. I like how my font is but it doesn&#39;t hurt to know how to
+change it if I ever want to.</li>
+<li>Modifying the following settings should do that job.</li>
+</ul>
+<div class="src src-yml">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yml" data-lang="yml"><span style="display:flex;"><span>[<span style="color:#ae81ff">font]</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">size = 12.0</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[<span style="color:#ae81ff">font.bold]</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">family = &#34;monospace&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">style = &#34;Bold&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[<span style="color:#ae81ff">font.bold_italic]</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">family = &#34;monospace&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">style = &#34;Bold Italic&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[<span style="color:#ae81ff">font.italic]</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">family = &#34;monospace&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">style = &#34;Italic&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[<span style="color:#ae81ff">font.normal]</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">family = &#34;monospace&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">style = &#34;Regular&#34;</span></span></span></code></pre></div>
+</div>
+</li>
+<li>
+<p>You can find what fonts you have on your system by runnig:</p>
+<div class="src src-sh">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>$ fc-list : family style</span></span></code></pre></div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-extras" class="outline-3">
+<h3 id="extras">
+Extras
+</h3>
+<div id="outline-text-extras" class="outline-text-3">
+<ul>
+<li>
+<p>I like how my terminal looks and always want to maintain that when I
+ssh into some remote server. I did not know how to make that so. But
+now I do. Here&#39;s how;</p>
+<div class="src src-sh">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>infocmp &gt; alacritty.terminfo  <span style="color:#75715e"># export Alacritty&#39;s Terminfo </span>
+</span></span><span style="display:flex;"><span>scp alacritty.terminfo user@remote-host:~/  <span style="color:#75715e"># or any other method to copy to the remote host</span></span></span></code></pre></div>
+</div>
+<p>
+So in the above bash code, <code class="verbatim">Infocmp</code> is a command to get info about
+your terminal. That data is redirected the to the file
+<em>alacritty.terminfo</em> with the redirection operator <code class="verbatim">&gt;</code>. <code class="verbatim">scp</code> is then
+used to copy that file to the server.</p>
+<div class="src src-sh">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>infocmp | ssh <span style="color:#e6db74">&#34;</span>$user<span style="color:#e6db74">@</span>$host<span style="color:#e6db74">&#34;</span> <span style="color:#e6db74">&#39;tic -x /dev/stdin&#39;</span></span></span></code></pre></div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-closing" class="outline-3">
+<h3 id="closing">
+Closing
+</h3>
+<div id="outline-text-closing" class="outline-text-3">
+<ul>
+<li>Well, after all that I only changed my default theme to <code class="verbatim">Linux.toml</code>.
+This post will keep getting more mod sections as I add more settings
+to my config. Meanwhile, you can visit alacritty&#39;s config page via the
+second link provided among the links below.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-refs-and-sources" class="outline-3">
+<h3 id="refs-and-sources">
+Refs and Sources
+</h3>
+<div id="outline-text-refs-and-sources" class="outline-text-3">
+<ul>
+<li><a href="https://wiki.archlinux.org/title/Alacritty">https://wiki.archlinux.org/title/Alacritty</a></li>
+<li><a href="https://alacritty.org/config-alacritty.html">https://alacritty.org/config-alacritty.html</a></li>
+</ul>
+</div>
+</div>
+</article>
+</main>
+</body>
+</html>

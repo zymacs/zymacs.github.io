@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a combination · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>What is a combination</h1>
+  <p class="meta">
+    created 2026-06-18 · modified 2026-06-18
+    
+    
+    
+    <br>tags: <a href="/tags/maths/">Maths</a>
+  </p>
+</header>
+
+<article><p>
+In previous posts I defined a permutation and a factorial. A combination is somewhat similar
+to a permutation. With a permutation, the order of arrangements matters. Which isn&#39;t the
+case with combinations. A combination 121 is the same as the combination 211 and 112.
+But those are three different  permutations.</p>
+<p>
+In some problems , the order of elements in an arrangement makes sense while in others
+it does not. Permutations matter for passwords. But if we are dealing with food mixtures,
+meat, chicken and beans would make up the same mixture as chicken, meat and beans.</p>
+<p>
+So a combination is an unordered arrangement.</p>
+<p>
+So given a stack of 5 pencils. Pencils A, B, C, D,E  and you need to pick up 3.
+You want to figure out how many ways you can do this. It obviously does not matter
+if you pick ABC or BAC. We&#39;d first calculate how many ways we can arrange the 3 from
+the 5 (something I covered in the permutation article).</p>
+<div class="src src-math">
+<pre tabindex="0"><code class="language-math" data-lang="math">  P(5,3) = 5!/(5-3)!</code></pre>
+</div>
+<p>
+Then we would divide by 3! to collapse all similar arrangements of 3 into 1.
+Say for 3 distinct elements, we can have 3! different arrangements. Dividing by
+the number of arrangements gives a group (which is what we are interested in
+for permutations) and thus eliminate all repetitions.
+It would collapse (123, 132, 213, 231, 312, 321) to 1 for instance.</p>
+<p>
+The formula hence becomes</p>
+<div class="src src-math">
+<pre tabindex="0"><code class="language-math" data-lang="math">  C(n,r) = n!/((n-r)!)r!</code></pre>
+</div>
+<p>
+Where C stands for combination, n for the total number of elements to choose from,
+r for the number of elements to be chosen.</p>
+</article>
+</main>
+</body>
+</html>

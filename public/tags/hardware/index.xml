@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Hardware on Zymacs</title>
+		<link>//localhost:1313/tags/hardware/</link>
+		<description>Recent content in Hardware on Zymacs</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 20 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="//localhost:1313/tags/hardware/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Why your ADC readings jump</title>
+				<link>//localhost:1313/embedded/why-your-adc-readings-jump/</link>
+				<pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>//localhost:1313/embedded/why-your-adc-readings-jump/</guid>
+				<description>&lt;p&gt;&#xA;Noisy ADC readings are usually a source impedance problem, not a software one. The sampling capacitor needs time to charge through whatever drives the pin.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Check the datasheet for the maximum source impedance.&lt;/li&gt;&#xA;&lt;li&gt;Add a buffer or a small capacitor at the input.&lt;/li&gt;&#xA;&lt;li&gt;Lengthen the sample time before you add averaging.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;hr&gt;&#xA;&lt;p&gt;&#xA;&lt;strong&gt;See also:&lt;/strong&gt; &lt;a href=&#34;//localhost:1313/embedded/linker-map/&#34;&gt;Reading a linker map without fear&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

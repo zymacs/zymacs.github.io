@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The anatomy of a download over TCP · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>The anatomy of a download over TCP</h1>
+  <p class="meta">
+    created 2026-05-07 · modified 2026-05-07
+    
+    
+    
+    <br>tags: <a href="/tags/http/">Http</a>, <a href="/tags/tcp/">Tcp</a>
+  </p>
+</header>
+<aside><nav id="TableOfContents">
+<ul>
+<li><a href="#getting-a-uri-to-a-remote-resource">Getting a uri to a remote resource</a>
+</li>
+<li><a href="#address-translation-with-dns">Address translation with DNS</a>
+</li>
+<li><a href="#connection-initiation">Connection Initiation</a>
+<ul>
+<li><a href="#connection-setup-phase-the-three-way-handshake-summary">Connection setup phase: The three way handshake summary</a>
+</li>
+<li><a href="#established-phase-data-transfer">Established phase: Data transfer</a>
+</li>
+<li><a href="#tear-down-phase-connection-conclusion">Tear down phase: Connection conclusion</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav></aside>
+<article>
+<p>
+Let&#39;s look at what happens from download instantiation by some download
+client to when all data in its completeness is transferred from the
+remote location to the downloader&#39;s storage.</p>
+<div id="outline-container-getting-a-uri-to-a-remote-resource" class="outline-3">
+<h3 id="getting-a-uri-to-a-remote-resource">
+Getting a uri to a remote resource
+</h3>
+<div id="outline-text-getting-a-uri-to-a-remote-resource" class="outline-text-3">
+<p>You have been given some link of the form
+<code class="verbatim">http://somesite.com:8031/file.txt</code> to a remote file. From the URL we
+can tell the remote file is located at the root folder <code class="verbatim">/</code> on the
+hosting server and that it is called <code class="verbatim">file.txt</code>. This website is on some
+server that supports the http protocol. Its hosted somewhere off your
+system accessible via a network.</p>
+<p>
+So you open your browser or , lets say, you just click the link to
+instantiate the download action. Let&#39;s assume the handler app for
+downloads is a browser.</p>
+</div>
+</div>
+<div id="outline-container-address-translation-with-dns" class="outline-3">
+<h3 id="address-translation-with-dns">
+Address translation with DNS
+</h3>
+<div id="outline-text-address-translation-with-dns" class="outline-text-3">
+<figure>
+<img src="assets/img/nameresolution.png" alt="assets/img/nameresolution.png" title="assets/img/nameresolution.png" /><figcaption>
+Curl Name Resolution
+</figcaption>
+</figure>
+<p>
+The browser then translates the link you were given to an IP address. An
+<a href="https://en.wikipedia.org/wiki/IP_address">IP address</a> is a unique ID
+for a node in a network, which in this case is the internet. This
+resolution is done via
+<a href="https://en.wikipedia.org/wiki/Domain_Name_System">DNS</a>.</p>
+</div>
+</div>
+<div id="outline-container-connection-initiation" class="outline-3">
+<h3 id="connection-initiation">
+Connection Initiation
+</h3>
+<div id="outline-text-connection-initiation" class="outline-text-3">
+<p><img src="assets/img/connection_via_port.png" alt="assets/img/connection_via_port.png" title="assets/img/connection_via_port.png" /> With the IP address
+resolved, the process moves on to initiate a connection with the target
+host at port 8031. The connection is of a streaming type connection
+using the TCP protocol. Its over this TCP session that the download
+happens. It&#39;s lifecycle has three phases.</p>
+<div id="outline-container-connection-setup-phase-the-three-way-handshake-summary" class="outline-4">
+<h4 id="connection-setup-phase-the-three-way-handshake-summary">
+Connection setup phase: The three way handshake summary
+</h4>
+<div id="outline-text-connection-setup-phase-the-three-way-handshake-summary" class="outline-text-4">
+<figure>
+<img src="assets/img/connection_phase.png" alt="assets/img/connection_phase.png" title="assets/img/connection_phase.png" /><figcaption>
+Connection Phase: Wireshark
+</figcaption>
+</figure>
+<p>
+The browser, sends a SYN packet with some random number <code class="verbatim">a</code> to the
+server to request connection establishment and waits for a response.</p>
+<p>
+Packets are smaller subdivisions of a larger message from a networks
+perspective. A SYN packet in the Transmission Control Protocol
+instantiates communication between two nodes on a network while an ACK
+packet acknoledges receipt of sent message. Okay, back to the point.</p>
+<p>
+The server acknowledges this SYN with an ACK packet that&#39;s with a number
+<code class="verbatim">a+1</code> (<span style="text-decoration: underline;">i.e., I got <code class="verbatim">a</code>, now send
+=a+1</span>). It also sends its own SYN that&#39;s some random number=b`.</p>
+<p>
+The browser on receipt confirms it has recieved the server <code class="verbatim">SYN</code> with an
+ACK thats with value <code class="verbatim">b+1</code> (<code class="verbatim">I got b, send b+1</code>) if sending anything
+next.</p>
+<p>
+Now the connection is established. So we move from the establishment
+phase of the connection to the transfer phase.</p>
+</div>
+</div>
+<div id="outline-container-established-phase-data-transfer" class="outline-4">
+<h4 id="established-phase-data-transfer">
+Established phase: Data transfer
+</h4>
+<div id="outline-text-established-phase-data-transfer" class="outline-text-4">
+<p><img src="assets/img/transfer_phase.png" alt="assets/img/transfer_phase.png" title="assets/img/transfer_phase.png" /> The browser sends an http <code class="verbatim">GET</code>
+request to the server requesting for the target resource, <code class="verbatim">file.txt</code>
+over the established TCP connection. The server response with the http
+code 200 denoting a successful request and data is streamed to the
+client over the TCP connection till its downloaded in totality.</p>
+</div>
+</div>
+<div id="outline-container-tear-down-phase-connection-conclusion" class="outline-4">
+<h4 id="tear-down-phase-connection-conclusion">
+Tear down phase: Connection conclusion
+</h4>
+<div id="outline-text-tear-down-phase-connection-conclusion" class="outline-text-4">
+<p><img src="assets/img/3_way_end.png" alt="assets/img/3_way_end.png" title="assets/img/3_way_end.png" /> Data transfer has come to completion
+without error. The server then initiates termination of the TCP
+connection with a three way handhshake for HTTP.</p>
+<p>
+It sends a FIN packet (<em>I am done, closing connection</em>) plus an ACK
+acknowledging the last sent SYN by the client. The client responds with
+a FIN and ACK too. The FIN says it&#39;s done too and the ACK acknoledges it
+received the FIN. The server finally sends an ACK to end the session.</p>
+<p>
+And that&#39;s it, the transaction is complete.</p>
+<p>
+In the article I used the application layer protcol <code class="verbatim">http 1.0</code> for
+demonstration but it could be any other application layer protocol say
+smtp, or ftp or any other.</p>
+<p>
+I am writing this as a means to internalize what what I&#39;m reading about
+networks and also, to have notes upon which to build when I learn more.
+If you learnt something from reading this, that&#39;s a plus for me. I will
+keep updating it as my knowledge about computer networking grows.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q4 BT: Birthday Problem · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>Q4 BT: Birthday Problem</h1>
+  <p class="meta">
+    created 2026-05-20 · modified 2026-05-20
+    
+    
+    
+    <br>tags: <a href="/tags/brain_teasers/">Brain_teasers</a>
+  </p>
+</header>
+<aside><nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#rephrasing-question">Rephrasing question</a></li>
+        <li><a href="#solution-and-explanation">Solution and explanation</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></aside>
+<article><p>Question 4 from  the book <a href="https://www.amazon.com/Practical-Guide-Quantitative-Finance-Interviews/dp/1438236662">&ldquo;A Practical
+Guide to Quantitative Finance Interviews&rdquo;</a> by Zhou Xinfeg.</p>
+<blockquote>
+<blockquote>
+<blockquote>
+</blockquote>
+</blockquote>
+<p>You and your colleagues know that your boss A&rsquo;s birthday is one of the following 10
+dates:
+Mar 4, Mar 5, Mar 8,
+Jun 4, Jun 7,
+Sep 1, Sep 5,
+Dec 1, Dec 2, Dec 8.
+<strong>A</strong> told you only the month of his birthday, and told your colleague C only the day. After
+that, you first said: &ldquo;I don&rsquo;t know A&rsquo;s birthday; C doesn&rsquo;t know it either.&rdquo; After hearing
+what you said, C replied: &ldquo;I didn&rsquo;t know A&rsquo;s birthday, but now I know it.&rdquo; You smiled
+and said: &ldquo;Now I know it, too.&rdquo; After looking at the 10 dates and hearing your comments,
+your administrative assistant wrote down A&rsquo;s birthday without asking any questions. So
+what did the assistant write?</p>
+<blockquote>
+<blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<h3 id="rephrasing-question">Rephrasing question</h3>
+<p>You are not who the question says you are, the question, I think, is easier if you place yourself in the assistant&rsquo;s shoes. So let&rsquo;s give your old place&rsquo;s actor a replacement D.</p>
+<h4 id="information-summary">Information summary</h4>
+<ul>
+<li>Everyone including you , C and D knows A&rsquo;s birthday is one of the above stated dates</li>
+<li>D  knows the month</li>
+<li>C knows  the day</li>
+<li>D announces the above information, that neither D or C know A&rsquo;s birthday</li>
+<li>C learn&rsquo;s A&rsquo;s birthday after the announcement</li>
+<li>D too learns it after C claim&rsquo;s they&rsquo;ve learnt it</li>
+</ul>
+<p>You are watching all this play out,  how can you infer from it  what the actual birthday is for A ?</p>
+<h3 id="solution-and-explanation">Solution and explanation</h3>
+<p>D claims C does not know the date and neither does D.
+That means, whatever date it is, it ain&rsquo;t one with Months June or December. If it were, D would have
+immediately seen it among the unique dates December 2nd and June 7th.</p>
+<p>Since C now claims, on D&rsquo;s announcement, that they&rsquo;ve figured out
+the date. C knows the dates list has shrunk to dates with months September and March.
+What they figured out must be one of 1st September or 8th March or 4th March or 5th March or 5th September.
+All days are unique except for the 5th for the months March and September.</p>
+<p>Since D on C&rsquo;s announcement claims they know the date too, the date must be 1st September since
+in this list that&rsquo;s the unique month. They couldn&rsquo;t have figured it out if it were March since there would
+have been confusion as to if it were March 4th or March 8th.</p>
+<p>The assistant wrote down 1st September.</p>
+<p>That&rsquo;s it for this one.</p>
+</article>
+</main>
+</body>
+</html>

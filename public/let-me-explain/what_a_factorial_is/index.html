@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a factorial · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>What is a factorial</h1>
+  <p class="meta">
+    created 2026-06-17 · modified 2026-06-17
+    
+    
+    
+    <br>tags: <a href="/tags/math-definitions/">Math Definitions</a>
+  </p>
+</header>
+
+<article><p>
+You have 3 seats. Seat A, B and C. You need to find out how many ways you can arrange sitting order for
+your friends friend 1 through 3 given seats A, B and C. Let&#39;s say you choose a seat for a friend at a time.
+And you follow the order 1 through 3. Friend 1 has 3 seat choices. After you choose one of the 3, 2 are left.
+So friend 2 has 2 choices. Lastly, friend 3 has 1 choice.</p>
+<p>
+How about we bring it down to two seats A and B. How many ways can these seats be arranged?
+We have AB and BA. First one can choose from first or second position. Second only has one positin
+to choose from. That is A_ or B_ then AB or BA.</p>
+<p>
+How about we bring it down to one seat. How many ways can this be arranged? 1 time.</p>
+<p>
+Then zero? How many times can we arrange 0 seats. One time. The arrangement is no arrangement.</p>
+<p>
+So back to three seats. A, B and C.</p>
+<p>
+Take one. We have 3 gaps. We need to fill the first one. Three ways to fill it.
+A,_,_ or B,_,_ or  C,_,_</p>
+<p>
+Take two. We have two gaps. We need to fill the second.  Two ways to fill it.
+[if we chose A for step 1] A,B,_ or  A,C,_ [if we chose B for step 1]  B,A,_ or  B,C,_ [if we chose C step 1]
+C,A,_ or C,B,_</p>
+<p>
+Take three (one way to feel each gap)</p>
+<p>
+[if we chose AB for slot 1 and 2] A,B,C [if we chose AC for slot 1 and 2] A,C,B [if we chose BA for slot 1 and 2]
+B,A,C, [if we chose BC for slot 1 and 2] B,C,A [if we chose CA]  C,A,B [if we chose CB] C,B,A</p>
+<p>
+So we have 3 ways to fill the first of the 3 empty slots. After which, for each of the three, there&#39;s two ways
+to fill the next slot. And finally we have 1 way to fill the remainder slot for each of the 3x2
+That is 3x2x1. That is 3!</p>
+<p>
+A factorial therefore is the number of ways a given number of distinct elements can be arranged.</p>
+<p>
+It is mathematically denoted by the exclamation. A factorial for a number x is <code class="verbatim">x!</code>.</p>
+</article>
+</main>
+</body>
+</html>
