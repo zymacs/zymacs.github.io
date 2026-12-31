@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a linker map without fear · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>Reading a linker map without fear</h1>
+  <p class="meta">
+    created 2026-12-05 · modified 2026-12-05
+    
+    
+    
+    <br>tags: <a href="/tags/embedded/">Embedded</a>, <a href="/tags/firmware/">Firmware</a>
+  </p>
+</header>
+<aside><nav id="TableOfContents">
+<ul>
+<li><a href="#headline-1">What to look for</a>
+</li>
+<li><a href="#headline-2">Find the big symbols</a>
+</li>
+</ul>
+</nav></aside>
+<article>
+<p>
+The linker map tells you where every byte of your firmware landed. Most people only open it when the build fails.</p>
+<div id="outline-container-headline-1" class="outline-2">
+<h2 id="headline-1">
+What to look for
+</h2>
+<div id="outline-text-headline-1" class="outline-text-2">
+<ul>
+<li><code>.text</code> is code and constants in flash.</li>
+<li><code>.data</code> is initialized variables, stored in flash and copied to RAM at boot.</li>
+<li><code>.bss</code> is zeroed RAM.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-headline-2" class="outline-2">
+<h2 id="headline-2">
+Find the big symbols
+</h2>
+<div id="outline-text-headline-2" class="outline-text-2">
+<div class="src src-sh">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>arm-none-eabi-nm --size-sort -S firmware.elf | tail -n <span style="color:#ae81ff">10</span></span></span></code></pre></div>
+</div>
+<p>
+See the <a href="https://sourceware.org/binutils/docs/ld/">GNU ld manual</a> for the full syntax. <strong>Check this after every dependency update.</strong></p>
+<hr>
+<p>
+<strong>See also:</strong> <a href="/embedded/posts/why-your-adc-readings-jump.html">Why your ADC readings jump</a></p>
+</div>
+</div>
+</article>
+</main>
+</body>
+</html>

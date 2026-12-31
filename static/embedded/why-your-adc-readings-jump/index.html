@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your ADC readings jump · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>Why your ADC readings jump</h1>
+  <p class="meta">
+    created 2026-11-20 · modified 2026-11-20
+    
+    
+    
+    <br>tags: <a href="/tags/embedded/">Embedded</a>, <a href="/tags/hardware/">Hardware</a>
+  </p>
+</header>
+
+<article><p>
+Noisy ADC readings are usually a source impedance problem, not a software one. The sampling capacitor needs time to charge through whatever drives the pin.</p>
+<ul>
+<li>Check the datasheet for the maximum source impedance.</li>
+<li>Add a buffer or a small capacitor at the input.</li>
+<li>Lengthen the sample time before you add averaging.</li>
+</ul>
+<hr>
+<p>
+<strong>See also:</strong> <a href="/linker-map/">Reading a linker map without fear</a></p>
+</article>
+</main>
+</body>
+</html>
