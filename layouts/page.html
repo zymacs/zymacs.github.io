@@ -1,0 +1,14 @@
+{{ define "main" }}
+<header>
+  <h1>{{ .Title }}</h1>
+  <p class="meta">
+    {{ if not .Date.IsZero }}created {{ .Date.Format "2006-01-02" }} · modified {{ .Lastmod.Format "2006-01-02" }}{{ end }}
+    {{ with .Params.status }} · <em>{{ . }}</em>{{ end }}
+    {{ with .Params.confidence }} · confidence: {{ . }}{{ end }}
+    {{ with .Params.importance }} · importance: {{ . }}{{ end }}
+    {{ with .GetTerms "tags" }}<br>tags: {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}{{ end }}
+  </p>
+</header>
+{{ if in .TableOfContents "<li>" }}<aside>{{ .TableOfContents }}</aside>{{ end }}
+<article>{{ .Content }}</article>
+{{ end }}
