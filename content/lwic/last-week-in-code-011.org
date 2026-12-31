@@ -1,6 +1,6 @@
 ---
 date: 2026-07-06
-title: LWIC E011
+title: Last Week In Code E011
 thumbnail: 'img/lwic.png'
 draft: false
 authorbox: false

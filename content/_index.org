@@ -1,32 +1,27 @@
----
-title: Index
-menu:
-  main:
-   name: "Index"
-   weight: 1
-draft: false
-pager: false
-sidebar: false
----
+#+title: Zymacs
+#+options: toc:nil
 
+* Computing
+- [[/notes/git_notes/][Git Notes]]
 
-Hi there!
+* Mathematics
+- [[/let-me-explain/what_a_factorial_is/][What a Factorial Is]]
+- [[/let-me-explain/what_a_logarithm_is/][What a Logarithm Is]]
+- [[/let-me-explain/what-differentiation-is/][What Differentiation Is]]
+- [[/let-me-explain/the_binomial_theorem/][The Binomial Theorem]]
+- [[/post/bayes_theorem/][Bayes' Theorem]]
+- [[/let-me-explain/puzzels/river_crossing/][River Crossing]]
 
-I am Keith Henry Nambale. 
-I am an Embedded Systems Engineer.
+* Embedded
+- [[/embedded/posts/why-your-adc-readings-jump.html][Why Your ADC Readings Jump]]
+- [[/embedded/posts/linker-map.html][Linker Map]]
 
-*** My content distribution channels
-- This site
+* Projects
+- [[/how-i-built/a-search-engine/][How I Built a Search Engine]]
+- [[/project_writeups/cleaning_duplicates/][Cleaning Duplicates]]
 
-If contacting me for anything urgent, please reach out  via any one of the following means
-and I will make sure to get to you soonest:
-
-- Email : [[0nkzhmhoq@mozmail.com][zymacs@zmail.com]] (Click to get email)
-- IRC : zymacs_off OR zymacs on freenode
-
-My public key is right [[/media/pubkey.asc][here]].
-
-
-
-/Alright... Show yourself around/
-
+* Personal
+- [[/letters-to-self/][Letters to Self]]
+- [[/rants/][Rants]]
+- [[/reading-lists/2026/][Reading List 2026]]
+- [[/quotes/][Quotes]]

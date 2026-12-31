@@ -1,5 +1,5 @@
 ---
-title : 'Last Week in Code 003'
+title : 'Last Week in Code E003'
 thumbnail: "img/lwic.png"
 date : 2026-05-03
 draft : false

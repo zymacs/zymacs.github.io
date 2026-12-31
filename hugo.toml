@@ -1,7 +1,7 @@
 baseurl = "zymacs.github.io"
 title = "Zymacs"
 languageCode = "en-us"
-theme = "mainroad"
+# theme = "mainroad"
 disqusShortname = "" # Enable comments by entering your Disqus shortname
 googleAnalytics = "G-HTBNB5EN4Tyyyy" # Enable Google Analytics by entering your tracking id
 
