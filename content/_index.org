@@ -13,8 +13,8 @@
 - [[/let-me-explain/puzzels/river_crossing/][River Crossing]]
 
 * Embedded
-- [[/embedded/posts/why-your-adc-readings-jump.html][Why Your ADC Readings Jump]]
-- [[/embedded/posts/linker-map.html][Linker Map]]
+- [[/embedded/why-your-adc-readings-jump/][Why Your ADC Readings Jump]]
+- [[/embedded/linker-map/][Linker Map]]
 
 * Projects
 - [[/how-i-built/a-search-engine/][How I Built a Search Engine]]
