@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Reviews. on Zymacs</title>
+		<link>//localhost:1313/tags/reviews./</link>
+		<description>Recent content in Reviews. on Zymacs</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<atom:link href="//localhost:1313/tags/reviews./index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>2026 In Review</title>
+				<link>//localhost:1313/reviews/2026_review/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>//localhost:1313/reviews/2026_review/</guid>
+				<description>&lt;div id=&#34;outline-container-headline-1&#34; class=&#34;outline-2&#34;&gt;&#xA;&lt;h2 id=&#34;headline-1&#34;&gt;&#xA;2026: The Genesis of Adulthood.&#xA;&lt;/h2&gt;&#xA;&lt;div id=&#34;outline-text-headline-1&#34; class=&#34;outline-text-2&#34;&gt;&#xA;&lt;p&gt;&#xA;Leaving school&lt;/p&gt;&#xA;&lt;p&gt;&#xA;Struggling to find a job in Cyprus. Or being lazy about finding one.&lt;/p&gt;&#xA;&lt;p&gt;&#xA;Leaving for Uganda.&lt;/p&gt;&#xA;&lt;p&gt;&#xA;Refusing to settle for anything that would underutilize my skills.&lt;/p&gt;&#xA;&lt;p&gt;&#xA;Refusing to settle for anything that would take away my peace and autonomy.&lt;/p&gt;&#xA;&lt;p&gt;&#xA;Embedded&lt;/p&gt;&#xA;&lt;p&gt;&#xA;Workouts&lt;/p&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+	</channel>
+</rss>

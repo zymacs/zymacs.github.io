@@ -13,8 +13,7 @@
 - [[/let-me-explain/puzzels/river_crossing/][River Crossing]]
 
 * Embedded
-- [[/embedded/why-your-adc-readings-jump/][Why Your ADC Readings Jump]]
-- [[/embedded/linker-map/][Linker Map]]
+- Nothing yet
 
 * Projects
 - [[/how-i-built/a-search-engine/][How I Built a Search Engine]]
@@ -23,5 +22,5 @@
 * Personal
 - [[/letters-to-self/][Letters to Self]]
 - [[/rants/][Rants]]
-- [[/reading-lists/2026/][Reading List 2026]]
 - [[/quotes/][Quotes]]
+- [[/reviews][Reviews]]

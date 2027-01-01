@@ -1,0 +1,37 @@
+#+title: 2026 In Review
+#+tags[]: annual_review
+
+* The Genesis of Uncertainity.
+  I graduated in 2026. Around the 30th of Jan if I recall right. It all felt forced. Never seen any value in celebrating the day thats right before a life of raw uncertainty.
+  And I guess I'd always been right to have thought that. My permit was set to expire in Sept that very year buh my dorm stay was set to expire in a few days after I'd graduated.
+  I had not planned for that , at all. So, I thought I'd have had time to apply for Msc. slots buh I spent it all hunting for a place to sleep.
+
+* Unemployment in Cyprus
+  Next day after graduation, I was at a cement brick making place. Just me and some guy that ran the power machines. Yep, did all the manual labor. Or, 98% of it.
+  The pay wasn't good but it wasn't bad either. Used the relations i had plus money from that to somehow get by. The work was the most straining and demeaning
+  I'd ever done though. Tiring, stupefying, probably a health risk in the long run. Life wasn't all grim though. I got some free time to myself sometimes. Its
+  how I started this site. With was it [[/lwic][LWIC]]. Always had this dream to build some community of like mindeds on the internet. Also used this time to
+  build towards that. Did some content creation on instagram. Started working towards some goal to do 100 pushups by Dec. 
+
+* Leaving for Uganda
+  Looked for work for a while , while I was still in Cyprus. Buh the clock was ticking on my visa and calls from home for updates on if I had gotten sth were getting
+  to my neck. All this made me cut my stay short. Thought there was prolly some hope in my god forsaken country Uganda.
+
+* Attempting a teaching job
+  On landing, tried as much as I could to not get into jobs that did general IT. I did Computer Engineering and wanted to make something out of my degree all other factors
+  kept const. And felt I wasn't readly to lock my self up into some accountant job in some bank. So I opted to teach. I didn't get to. I turned down the offer after I learnt
+  about an even better deal in Kla. An Embedded sys apprenticeship gig. All the while i ws somehow starting to consider the military route.
+  
+* Attempting military
+  Skipped both teaching and embedded and decided I'd try the military. Give it maybe 10 years. Collect enough money while I was in there to then get out and do
+  engineering on my own terms. But then I learnt, the reality of military service here was different. So I changed my mind last minute.. Back to embedded eng.
+
+* Leaving home to a rental
+  Around the same time I got out of Dad's house into a rental. First time leaving solo in Uganda.  Felt like a bird out of a cage in some sense. The last time I'd ever felt
+  as free was while I was still in Cyprus. That later became my norm. Had craved for a settled life and a routine for a very long time. Tired of applying and
+  waiting for the next big break. Was so badly wanting to settle in one place and chase after some goal for some long time. And my prayers had somewhat been
+  answered. And my next days were mostly embedded eng training.
+
+* Embedded
+  Been training for about 3-4 months now. Started teaching some students at a lower level things I\d.  Learning the fundamentals was relatively easy for
+  my computer engineering background. But those topics soon ran out and  

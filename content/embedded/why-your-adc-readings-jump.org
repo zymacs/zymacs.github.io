@@ -4,6 +4,7 @@
 #+lastmod: 2026-11-20
 #+tags[]: embedded hardware
 #+aliases[]: /embedded/posts/why-your-adc-readings-jump.html
+#+draft: true
 
 Noisy ADC readings are usually a source impedance problem, not a software one. The sampling capacitor needs time to charge through whatever drives the pin.
 

@@ -2,30 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>//localhost:1313/tags/embedded/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>//localhost:1313/embedded/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>//localhost:1313/tags/firmware/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>//localhost:1313/embedded/linker-map/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>//localhost:1313/tags/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>//localhost:1313/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>//localhost:1313/tags/hardware/</loc>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>//localhost:1313/embedded/why-your-adc-readings-jump/</loc>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>//localhost:1313/lwic/</loc>
     <lastmod>2026-07-06T00:00:00+00:00</lastmod>
   </url><url>
@@ -38,7 +14,13 @@
     <loc>//localhost:1313/tags/lwic/</loc>
     <lastmod>2026-07-06T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>//localhost:1313/tags/</loc>
+    <lastmod>2026-07-06T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>//localhost:1313/categories/weeklyseries/</loc>
+    <lastmod>2026-07-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>//localhost:1313/</loc>
     <lastmod>2026-07-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>//localhost:1313/lwic/last-week-in-code-010/</loc>
@@ -332,6 +314,8 @@
   </url><url>
     <loc>//localhost:1313/docs/</loc>
   </url><url>
+    <loc>//localhost:1313/embedded/</loc>
+  </url><url>
     <loc>//localhost:1313/notes/git_notes/</loc>
   </url><url>
     <loc>//localhost:1313/rants/ai_arrodence/</loc>
@@ -347,6 +331,8 @@
     <loc>//localhost:1313/post/mkdown/</loc>
   </url><url>
     <loc>//localhost:1313/project_writeups/</loc>
+  </url><url>
+    <loc>//localhost:1313/reviews/</loc>
   </url><url>
     <loc>//localhost:1313/tags/search-engine/</loc>
   </url><url>

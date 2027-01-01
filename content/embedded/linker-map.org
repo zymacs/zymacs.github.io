@@ -4,6 +4,7 @@
 #+lastmod: 2026-12-05
 #+tags[]: embedded firmware
 #+aliases[]: /embedded/posts/linker-map.html
+#+draft: true
 
 The linker map tells you where every byte of your firmware landed. Most people only open it when the build fails.
 
