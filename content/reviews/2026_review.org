@@ -1,37 +1,87 @@
-#+title: 2026 In Review
+#+title: 2026 In Review (Plus Goals for 2027)
 #+tags[]: annual_review
 
-* The Genesis of Uncertainity.
-  I graduated in 2026. Around the 30th of Jan if I recall right. It all felt forced. Never seen any value in celebrating the day thats right before a life of raw uncertainty.
-  And I guess I'd always been right to have thought that. My permit was set to expire in Sept that very year buh my dorm stay was set to expire in a few days after I'd graduated.
-  I had not planned for that , at all. So, I thought I'd have had time to apply for Msc. slots buh I spent it all hunting for a place to sleep.
+* Introduction
+  Right at the start of this year, I had no goals written. Or maybe I don't remember I did, for not having written. So I let the wind sail my boat, and here's
+  some major scenes from that journey.
+
+* The Genesis of Uncertainity
+  I graduated in 2026. Around the 30th of Jan if I recall right. It all felt forced -- the celebration that is. Never seen any value in celebrating a day thats right before a life of raw uncertainty.
+  And I guess I'd always been right to have thought of it that way. My permit was set to expire in September that very year, but my dorm stay earlier --  thats a few days after I'd graduated.
+  So I had not planned for that , at all! I'd thought I'd have had time to apply for Msc. scholarship slots but I instead spent it all hunting for a place I'd be sleepin at after evacuation.
 
 * Unemployment in Cyprus
-  Next day after graduation, I was at a cement brick making place. Just me and some guy that ran the power machines. Yep, did all the manual labor. Or, 98% of it.
-  The pay wasn't good but it wasn't bad either. Used the relations i had plus money from that to somehow get by. The work was the most straining and demeaning
-  I'd ever done though. Tiring, stupefying, probably a health risk in the long run. Life wasn't all grim though. I got some free time to myself sometimes. Its
-  how I started this site. With was it [[/lwic][LWIC]]. Always had this dream to build some community of like mindeds on the internet. Also used this time to
+  Next day after graduation, I was at a cement brick making place, after I ran out of patience waiting for a waiter role I'd recently applied for.
+  It was just me and some older guy that ran the power-tools. I did most of the manual labor. If not all of it.
+  The pay daily. It wasn't good but it wasn't bad either. i used the relations I had plus money from that gig to somehow get by.
+  The work was the most straining and demeaning I'd ever done though. Tiring, stupefying -- maybe more on that in another piece -- and probably health risk in the long run.
+  Life wasn't all grim though. I managed to get some free time and it  how I started this site. First series was [[/lwic][LWIC]] I think.
+  Also, I have always had this dream to build some community of like mindeds on the internet. So I used this time to
   build towards that. Did some content creation on instagram. Started working towards some goal to do 100 pushups by Dec. 
 
-* Leaving for Uganda
-  Looked for work for a while , while I was still in Cyprus. Buh the clock was ticking on my visa and calls from home for updates on if I had gotten sth were getting
-  to my neck. All this made me cut my stay short. Thought there was prolly some hope in my god forsaken country Uganda.
+* Adios Kibris
+  It was taking too long to find work that suited my skills in Cyprus. And the clock was ticking on my visa. Plus calls from home for updates on if I had gotten some "progress"  were getting
+  to my neck. So I had to cut my stay short. I placed my bets on getting something out of a country I'd long avoided returning to -- my home country Uganda. So very much liked this country
+  and could have given anything to have gotten more days there, or so I think, but the end was here.. and so I departed for Uganda.
 
-* Attempting a teaching job
-  On landing, tried as much as I could to not get into jobs that did general IT. I did Computer Engineering and wanted to make something out of my degree all other factors
+* No to under employment
+  In Uganda, I lost the somewhat solid routine I'd been following while I was in Cyprus. So updates to [[/lwic][lwic]] stalled. Most of my time was errands and job hunting.
+  I tried as much as I could to not enroll into jobs that were only about  general IT. I'd graduated with a Bsc. in Computer Engineering and wanted to make something out of that  all other factors
   kept const. And felt I wasn't readly to lock my self up into some accountant job in some bank. So I opted to teach. I didn't get to. I turned down the offer after I learnt
   about an even better deal in Kla. An Embedded sys apprenticeship gig. All the while i ws somehow starting to consider the military route.
   
-* Attempting military
-  Skipped both teaching and embedded and decided I'd try the military. Give it maybe 10 years. Collect enough money while I was in there to then get out and do
-  engineering on my own terms. But then I learnt, the reality of military service here was different. So I changed my mind last minute.. Back to embedded eng.
-
-* Leaving home to a rental
-  Around the same time I got out of Dad's house into a rental. First time leaving solo in Uganda.  Felt like a bird out of a cage in some sense. The last time I'd ever felt
-  as free was while I was still in Cyprus. That later became my norm. Had craved for a settled life and a routine for a very long time. Tired of applying and
+* The Ugandan Military
+  Skipped both teaching and embedded and decided I'd try the military. Give it about 10 years. Collect enough money while I was in there that would  then fund
+  my self driven engineering pursuits when I retired. But then I learnt, the reality of military service here was different. So I changed my mind a few days before when I had
+  to hand in my documents at the recruitment center. Moved back to chasing a career in embedded sys.
+  
+* Emancipation from Dad's house
+  Around the same time I got out of Dad's house into a rental. First time leaving solo in Uganda.  
+  Had control over twenty four hours of my day. Took some time to get used to this. But it later became my norm. Finally
+  craved for a settled life and a routine for a very long time. Tired of applying and
   waiting for the next big break. Was so badly wanting to settle in one place and chase after some goal for some long time. And my prayers had somewhat been
-  answered. And my next days were mostly embedded eng training.
+  answered. And my next days were mostly embedded eng training and self development. I've picked on some habits that are today still runnig. Jogging almost every Saturday,
+  daily financial logs. I tried to do some tik tok content creation but parked the project, I'll probably return to that this year (2027).
 
-* Embedded
-  Been training for about 3-4 months now. Started teaching some students at a lower level things I\d.  Learning the fundamentals was relatively easy for
-  my computer engineering background. But those topics soon ran out and  
+* Real engineering -- Embedded systems
+  So I've been training for about 3-4 months now. My trainer gave me an opportunity to pass on skills to some students that were at a proficiency level lower than I was at.
+  Learning the fundamentals was relatively easy for my computer engineering background. But the topics I was familiar with have since run out and am now
+  pushing on with learning the harder things. Electricity, PCB Design, CAD, Soldering,  Interfacing with common micro controllers.
+
+  I like the work. I feel like am building the foundation for my childhood dream brick by brick. I've always been drawn towards computers and elecronics. Dreamt to build a robot or sth like that. And
+  I feel am on the right trajectory. 
+
+
+* Lessons from 2026
+  - If you got no agenda, someone else will have you follow theirs.
+  - The bill for your past mistakes always comes due.
+  - You will always be proud for having been wiser in your past life. 
+  - Have more than once councellor or risk falling victim to manipulation
+  - Build a network of friends, and pray God guides the right ones into your life.
+  - While the times are still good, save save save save and save for your future.
+  - Do /your/ **personal** due diligence before taking any such huge personal decisions as which career to take.
+  - Take personal finance classes. The ROI could be how you save your life.
+  - Give your self margin to say no to good enough jobs -- put in the work to be good, save money for rainy days.
+
+
+* My Goals For 2027
+** Health
+- I've run enough times to feel like its now part of my identity. I think I'd like to participate in at least one marathon this year. I have other health goals running but I guess
+  I'll disclose only this one. God willing, we shall be around , around the same time next year, talking about achievements from those other areas of my life. In the health domain
+  that is. I'd also like to get into calisthenics but I guess I'll be easy on myself about that for now.
+    
+** Financial
+- Processing
+
+** Content Creation
+- Processing
+
+** Intellectual
+- Processing
+
+
+* Conclusion
+
+It been a bit of a rough year. I'm sure I've never had any year like this one. Had a bit of a taste for what real adulthood tastes like. Still feel like am not yet fully transitioned
+but I'll take my time. Gained in some areas, lost in some, learnt from all. Its now a new year and I'm hoping those lessons, plus any others I'll pick from else where will increase
+my odds for a better year this year. A better year to you as well. Happy New Year 2027. May the odds be in your favor. 
