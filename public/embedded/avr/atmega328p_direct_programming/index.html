@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct programming: atmega328p · Zymacs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/css/garden.css">
+</head>
+<body>
+<nav>
+  <a href="/">zymacs</a>
+</nav>
+<main>
+<header>
+  <h1>Direct programming: atmega328p</h1>
+  <p class="meta">
+    created 2027-01-02 · modified 2027-01-02
+    
+    
+    
+    <br>tags: <a href="/tags/atmega328p/">Atmega328p</a>, <a href="/tags/avr/">Avr</a>
+  </p>
+</header>
+<aside><nav id="TableOfContents">
+<ul>
+<li><a href="#headline-1">Components</a>
+</li>
+<li><a href="#headline-2">Pinout diagrams</a>
+<ul>
+<li><a href="#headline-3">Atmega 328p pin out</a>
+</li>
+<li><a href="#headline-4">Avr Isp mkii pin out</a>
+</li>
+</ul>
+</li>
+<li><a href="#headline-5">Connection configurations</a>
+<ul>
+<li><a href="#headline-6">Atmega328p breadboard  config</a>
+</li>
+<li><a href="#headline-7">Programmer to atmega328p config</a>
+</li>
+</ul>
+</li>
+<li><a href="#headline-8">Software setup (linux)</a>
+<ul>
+<li><a href="#headline-9">Library installation and permission config</a>
+</li>
+<li><a href="#headline-10">Code upload (manual and auto)</a>
+<ul>
+<li><a href="#headline-11">Manual code upload</a>
+</li>
+<li><a href="#headline-12">Upload automation with makefile</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav></aside>
+<article>
+<div id="outline-container-headline-1" class="outline-2">
+<h2 id="headline-1">
+Components
+</h2>
+<div id="outline-text-headline-1" class="outline-text-2">
+<ul>
+<li>
+<p>Programmer (eg. <a href="https://nerikoelectronics.com/product/atmel-usb-avrisp-xpii-avr-mk2-mkii-programmer-4l1Cwh">avr isp mkii</a> )</p>
+<p><img src="/embedded/images/avr_isp_mkii.jpeg" alt="/embedded/images/avr_isp_mkii.jpeg" title="/embedded/images/avr_isp_mkii.jpeg" /></p>
+</li>
+<li><a href="https://nerikoelectronics.com/product/arduino-uno-r3-cZN2gb">Arduino uno with DIP chip</a> (Pull out the chip)</li>
+<li>2 22 pico farad capacitors</li>
+<li>Jumper wires (male to male)</li>
+<li>Breadboard</li>
+<li>1 resistor for pull up (1 kohm)</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-headline-2" class="outline-2">
+<h2 id="headline-2">
+Pinout diagrams
+</h2>
+<div id="outline-text-headline-2" class="outline-text-2">
+<div id="outline-container-headline-3" class="outline-3">
+<h3 id="headline-3">
+Atmega 328p pin out
+</h3>
+<div id="outline-text-headline-3" class="outline-text-3">
+<p><img src="/embedded/images/atmega328p_dip.jpeg" alt="/embedded/images/atmega328p_dip.jpeg" title="/embedded/images/atmega328p_dip.jpeg" /></p>
+</div>
+</div>
+<div id="outline-container-headline-4" class="outline-3">
+<h3 id="headline-4">
+Avr Isp mkii pin out
+</h3>
+<div id="outline-text-headline-4" class="outline-text-3">
+<p><img src="/embedded/images/avr_isp_pinout.jpeg" alt="/embedded/images/avr_isp_pinout.jpeg" title="/embedded/images/avr_isp_pinout.jpeg" /></p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-headline-5" class="outline-2">
+<h2 id="headline-5">
+Connection configurations
+</h2>
+<div id="outline-text-headline-5" class="outline-text-2">
+<div id="outline-container-headline-6" class="outline-3">
+<h3 id="headline-6">
+Atmega328p breadboard  config
+</h3>
+<div id="outline-text-headline-6" class="outline-text-3">
+<ul>
+<li>Pin 9 and 10 each across a 22 picofarad capacitor to ground</li>
+<li>Pin 1 across a resistor (1 kohm) to VCC (pull up resistor)</li>
+<li>Pin 7 to Vcc (5v)</li>
+<li>Pin 8 to Gnd</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-headline-7" class="outline-3">
+<h3 id="headline-7">
+Programmer to atmega328p config
+</h3>
+<div id="outline-text-headline-7" class="outline-text-3">
+<table>
+<thead>
+<tr>
+<th>Programmer pin</th>
+<th class="align-right"></th>
+<th>Atmega pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Miso</td>
+<td class="align-right"></td>
+<td>pin 18</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td>Sck</td>
+<td class="align-right"></td>
+<td>pin 19</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td>Rst</td>
+<td class="align-right"></td>
+<td>pin 1</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td>Vcc (or vtg)</td>
+<td class="align-right"></td>
+<td>pin 7</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td>Mosi</td>
+<td class="align-right"></td>
+<td>pin 17</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td>Gnd</td>
+<td class="align-right"></td>
+<td>pin 22</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-headline-8" class="outline-2">
+<h2 id="headline-8">
+Software setup (linux)
+</h2>
+<div id="outline-text-headline-8" class="outline-text-2">
+<div id="outline-container-headline-9" class="outline-3">
+<h3 id="headline-9">
+Library installation and permission config
+</h3>
+<div id="outline-text-headline-9" class="outline-text-3">
+<div class="src src-sh">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>  sudo pacman -S avr-gcc avr-libc avr-binutils avrdude make
+</span></span><span style="display:flex;"><span>   <span style="color:#75715e"># for serial upload option</span>
+</span></span><span style="display:flex;"><span>   <span style="color:#75715e">## Arch Linux  (for ubuntu, debian: sudo usermod -aG dialout $USER</span>
+</span></span><span style="display:flex;"><span>   sudo usermod -aG uucp $USER
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  echo <span style="color:#e6db74">&#39;SUBSYSTEM==&#34;usb&#34;, ATTRS{idVendor}==&#34;16c0&#34;, ATTRS{idProduct}==&#34;05dc&#34;, MODE=&#34;0666&#34;&#39;</span> | sudo tee /etc/udev/rules.d/99-avr.rules
+</span></span><span style="display:flex;"><span>  sudo udevadm control --reload-rules <span style="color:#f92672">&amp;&amp;</span> sudo udevadm trigger</span></span></code></pre></div>
+</div>
+</div>
+</div>
+<div id="outline-container-headline-10" class="outline-3">
+<h3 id="headline-10">
+Code upload (manual and auto)
+</h3>
+<div id="outline-text-headline-10" class="outline-text-3">
+<div id="outline-container-headline-11" class="outline-4">
+<h4 id="headline-11">
+Manual code upload
+</h4>
+<div id="outline-text-headline-11" class="outline-text-4">
+<div class="src src-sh">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>  <span style="color:#75715e"># 1. Compile C code </span>
+</span></span><span style="display:flex;"><span>  avr-gcc -mmcu<span style="color:#f92672">=</span>atmega328p -DF_CPU<span style="color:#f92672">=</span>16000000UL -Os main.c -o main.elf
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 2. Convert ELF to Intel HEX format</span>
+</span></span><span style="display:flex;"><span>  avr-objcopy -j .text -j .data -O ihex main.elf main.hex
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 3. upload via USBasp ISP programmer</span>
+</span></span><span style="display:flex;"><span>  avrdude -c usbasp -p atmega328p -U flash:w:main.hex:i
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># OR: Upload via Arduino bootloader </span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># avrdude -c arduino -p atmega328p -P /dev/ttyUSB0 -b 115200 -U flash:w:main.hex:i</span></span></span></code></pre></div>
+</div>
+</div>
+</div>
+<div id="outline-container-headline-12" class="outline-4">
+<h4 id="headline-12">
+Upload automation with makefile
+</h4>
+<div id="outline-text-headline-12" class="outline-text-4">
+<ul>
+<li>
+<p>Save this to a file under the name <em>Makefile</em>. (Same folder with all your code files)</p>
+<div class="src src-make">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-make" data-lang="make"><span style="display:flex;"><span>MCU <span style="color:#f92672">=</span> atmega328p
+</span></span><span style="display:flex;"><span>F_CPU <span style="color:#f92672">=</span> 16000000UL
+</span></span><span style="display:flex;"><span>PROGRAMMER <span style="color:#f92672">=</span> arduino
+</span></span><span style="display:flex;"><span>PORT <span style="color:#f92672">=</span> /dev/ttyUSB0
+</span></span><span style="display:flex;"><span>BAUD <span style="color:#f92672">=</span> <span style="color:#ae81ff">115200</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>CC <span style="color:#f92672">=</span> avr-gcc
+</span></span><span style="display:flex;"><span>OBJCOPY <span style="color:#f92672">=</span> avr-objcopy
+</span></span><span style="display:flex;"><span>CFLAGS <span style="color:#f92672">=</span> -mmcu<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>MCU<span style="color:#66d9ef">)</span> -DF_CPU<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>F_CPU<span style="color:#66d9ef">)</span> -Os -Wall
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">all</span><span style="color:#f92672">:</span> main.hex
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main.elf</span><span style="color:#f92672">:</span> main.c
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">$(</span>CC<span style="color:#66d9ef">)</span> <span style="color:#66d9ef">$(</span>CFLAGS<span style="color:#66d9ef">)</span> <span style="color:#66d9ef">$&lt;</span> <span style="color:#960050;background-color:#1e0010">-o</span> <span style="color:#66d9ef">$@</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main.hex</span><span style="color:#f92672">:</span> main.elf
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">$(</span>OBJCOPY<span style="color:#66d9ef">)</span> <span style="color:#960050;background-color:#1e0010">-j</span> <span style="color:#960050;background-color:#1e0010">.text</span> <span style="color:#960050;background-color:#1e0010">-j</span> <span style="color:#960050;background-color:#1e0010">.data</span> <span style="color:#960050;background-color:#1e0010">-O</span> <span style="color:#960050;background-color:#1e0010">ihex</span> <span style="color:#66d9ef">$&lt;</span> <span style="color:#66d9ef">$@</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">flash</span><span style="color:#f92672">:</span> main.hex
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">avrdude -c $(PROGRAMMER) -p $(MCU) -P $(PORT) -b $(BAUD) -U flash</span><span style="color:#f92672">:</span>w:$&lt;:i
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">clean</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">rm</span> <span style="color:#960050;background-color:#1e0010">-f</span> <span style="color:#960050;background-color:#1e0010">*.elf</span> <span style="color:#960050;background-color:#1e0010">*.hex</span></span></span></code></pre></div>
+</div>
+</li>
+<li>To upload: <code class="verbatim">make upload</code> in the folder that got your code and the make file. (with the programmer setup as described above connected to the uploading computer.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,110 @@
+#+title: Direct programming: atmega328p
+#+date: 2027-01-02
+#+tags[]: atmega328p avr
+
+
+* Components
+- Programmer (eg. [[https://nerikoelectronics.com/product/atmel-usb-avrisp-xpii-avr-mk2-mkii-programmer-4l1Cwh][avr isp mkii]] )
+  #+ATTR_ORG: :width 200 :height 300
+  [[/embedded/images/avr_isp_mkii.jpeg]]
+- [[https://nerikoelectronics.com/product/arduino-uno-r3-cZN2gb][Arduino uno with DIP chip]] (Pull out the chip)
+- 2 22 pico farad capacitors
+- Jumper wires (male to male)
+- Breadboard
+- 1 resistor for pull up (1 kohm)
+
+* Pinout diagrams
+** Atmega 328p pin out
+[[/embedded/images/atmega328p_dip.jpeg]]
+
+** Avr Isp mkii pin out
+[[/embedded/images/avr_isp_pinout.jpeg]]
+
+
+* Connection configurations
+
+** Atmega328p breadboard  config
+- Pin 9 and 10 each across a 22 picofarad capacitor to ground
+- Pin 1 across a resistor (1 kohm) to VCC (pull up resistor)
+- Pin 7 to Vcc (5v)
+- Pin 8 to Gnd
+
+** Programmer to atmega328p config
+| Programmer pin |   | Atmega pin |
+|----------------+---+------------|
+| Miso           |   | pin 18     |
+|----------------+---+------------|
+| Sck            |   | pin 19     |
+|----------------+---+------------|
+| Rst            |   | pin 1      |
+|----------------+---+------------|
+| Vcc (or vtg)   |   | pin 7      |
+|----------------+---+------------|
+| Mosi           |   | pin 17     |
+|----------------+---+------------|
+| Gnd            |   | pin 22     |
+
+* Software setup (linux)
+
+** Library installation and permission config
+#+begin_src sh
+  sudo pacman -S avr-gcc avr-libc avr-binutils avrdude make
+   # for serial upload option
+   ## Arch Linux  (for ubuntu, debian: sudo usermod -aG dialout $USER
+   sudo usermod -aG uucp $USER
+
+  echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="05dc", MODE="0666"' | sudo tee /etc/udev/rules.d/99-avr.rules
+  sudo udevadm control --reload-rules && sudo udevadm trigger
+#+end_src
+
+** Code upload (manual and auto)
+*** Manual code upload
+#+begin_src sh
+  # 1. Compile C code 
+  avr-gcc -mmcu=atmega328p -DF_CPU=16000000UL -Os main.c -o main.elf
+
+  # 2. Convert ELF to Intel HEX format
+  avr-objcopy -j .text -j .data -O ihex main.elf main.hex
+
+
+  # 3. upload via USBasp ISP programmer
+  avrdude -c usbasp -p atmega328p -U flash:w:main.hex:i
+
+  # OR: Upload via Arduino bootloader 
+  # avrdude -c arduino -p atmega328p -P /dev/ttyUSB0 -b 115200 -U flash:w:main.hex:i
+
+#+end_src
+
+
+*** Upload automation with makefile
+
+- Save this to a file under the name /Makefile/. (Same folder with all your code files)
+  #+begin_src make
+  MCU = atmega328p
+  F_CPU = 16000000UL
+  PROGRAMMER = arduino
+  PORT = /dev/ttyUSB0
+  BAUD = 115200
+
+  CC = avr-gcc
+  OBJCOPY = avr-objcopy
+  CFLAGS = -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall
+
+  all: main.hex
+
+  main.elf: main.c
+  $(CC) $(CFLAGS) $< -o $@
+
+  main.hex: main.elf
+  $(OBJCOPY) -j .text -j .data -O ihex $< $@
+
+  flash: main.hex
+  avrdude -c $(PROGRAMMER) -p $(MCU) -P $(PORT) -b $(BAUD) -U flash:w:$<:i
+
+  clean:
+  rm -f *.elf *.hex
+  #+end_src
+
+- To upload: =make upload= in the folder that got your code and the make file. (with the programmer setup as described above connected to the uploading computer.
+
+

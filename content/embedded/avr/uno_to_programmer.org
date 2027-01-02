@@ -1,0 +1,4 @@
+#+title: Blinking an LED with the atmega328p
+#+date: 2027-02-01
+#+tags[]: atmega328p
+#+draft: true

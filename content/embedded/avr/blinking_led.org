@@ -1,0 +1,37 @@
+#+title: Blinking LED: atmega328p
+#+date: 2027-01-02
+#+tags[]: atmega328p avr project
+
+
+* Component List
+  - 1 Through Hole Package 3mm / 5mm LED
+  - 1 kohm Resistor (Rule of thumb choice, could depend on LED choice)
+  - Breadboard
+  - 2 22-pico farad Capacitors
+  - Programmer
+    
+* Code
+  #+begin_src C
+    #define F_CPU 16000000ul
+    #include <avr/io.h>
+    #include <util/delay.h>
+
+    int main(){
+      // configuring data direction register: pin 0 of port b as output, all else on b as input
+      DDRB = 0X01;
+      // defaulting initial state for b0 to off (no output)
+      PORTB = 0X0;
+      while(1){
+        PORTB ^= 0x01;
+      }
+    }
+  #+end_src
+
+* Code explanatipn
+ 
+* Code upload
+
+* LED connection config
+  - One jumper wire from pin 0 of port B across the resistor to the longer end of the LED.
+  - One jumper wire from the shorter end of the LED to the atmega's ground pin.
+    

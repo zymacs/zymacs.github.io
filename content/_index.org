@@ -13,7 +13,7 @@
 - [[/let-me-explain/puzzels/river_crossing/][River Crossing]]
 
 * Embedded
-- Nothing yet
+
 
 * Projects
 - [[/how-i-built/a-search-engine/][How I Built a Search Engine]]
