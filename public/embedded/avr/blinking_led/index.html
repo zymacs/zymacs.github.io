@@ -30,9 +30,9 @@
 </li>
 <li><a href="#headline-3">Code explanatipn</a>
 </li>
-<li><a href="#headline-4">Code upload</a>
+<li><a href="#headline-4">LED connection config</a>
 </li>
-<li><a href="#headline-5">LED connection config</a>
+<li><a href="#headline-5">Code upload</a>
 </li>
 </ul>
 </nav></aside>
@@ -68,6 +68,7 @@ Code
 </span></span></span><span style="display:flex;"><span>    PORTB <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>X0;
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span>(<span style="color:#ae81ff">1</span>){
 </span></span><span style="display:flex;"><span>      PORTB <span style="color:#f92672">^=</span> <span style="color:#ae81ff">0x01</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">_delay_ms</span>(<span style="color:#ae81ff">1000</span>);
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  }</span></span></code></pre></div>
 </div>
@@ -77,20 +78,34 @@ Code
 <h2 id="headline-3">
 Code explanatipn
 </h2>
+<div id="outline-text-headline-3" class="outline-text-2">
+<ul>
+<li>Set the crystal oscillating frequency with fcpu.</li>
+<li>Include avr/io.h and util/delay.h to make available i/o configuration features and the delay_ms function.</li>
+<li>Congfiguring port b pin 0 as an output pin with ddrb=0x01.</li>
+<li>Defaulting portb to off state.</li>
+<li>Toggling on/off state every 1 second.</li>
+</ul>
+</div>
 </div>
 <div id="outline-container-headline-4" class="outline-2">
 <h2 id="headline-4">
-Code upload
+LED connection config
 </h2>
+<div id="outline-text-headline-4" class="outline-text-2">
+<ul>
+<li>One jumper wire from pin 0 of port B across the resistor to the longer end of the LED.</li>
+<li>One jumper wire from the shorter end of the LED to the atmega&#39;s ground pin.    </li>
+</ul>
+</div>
 </div>
 <div id="outline-container-headline-5" class="outline-2">
 <h2 id="headline-5">
-LED connection config
+Code upload
 </h2>
 <div id="outline-text-headline-5" class="outline-text-2">
 <ul>
-<li>One jumper wire from pin 0 of port B across the resistor to the longer end of the LED.</li>
-<li>One jumper wire from the shorter end of the LED to the atmega&#39;s ground pin.</li>
+<li>See <a href="/embedded/avr/atmega328p_direct_programming">this article</a>.</li>
 </ul>
 </div>
 </div>

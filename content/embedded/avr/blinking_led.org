@@ -23,15 +23,19 @@
       PORTB = 0X0;
       while(1){
         PORTB ^= 0x01;
+        _delay_ms(1000);
       }
     }
   #+end_src
 
 * Code explanatipn
- 
-* Code upload
-
+  - Set the crystal oscillating frequency with fcpu.
+  - Include avr/io.h and util/delay.h to make available i/o configuration features and the delay_ms function.
+  - Congfiguring port b pin 0 as an output pin with ddrb=0x01.
+  - Defaulting portb to off state.
+  - Toggling on/off state every 1 second.
 * LED connection config
   - One jumper wire from pin 0 of port B across the resistor to the longer end of the LED.
-  - One jumper wire from the shorter end of the LED to the atmega's ground pin.
-    
+  - One jumper wire from the shorter end of the LED to the atmega's ground pin.    
+* Code upload
+   - See [[/embedded/avr/atmega328p_direct_programming][this article]].
