@@ -233,11 +233,75 @@ Upload automation with makefile
 <ul>
 <li>
 <p>Save this to a file under the name <em>Makefile</em>. (Same folder with all your code files)</p>
+<ul>
+<li>
+<p>Avr ISP MkII Usb upload</p>
+<div class="src src-make">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-make" data-lang="make"><span style="display:flex;"><span>    <span style="color:#75715e"># ============================================================</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#  AVR Quick Upload Makefile (AVRISP mkII)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================================
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- User configuration ----
+</span></span></span><span style="display:flex;"><span>MCU      <span style="color:#f92672">=</span> atmega328p        <span style="color:#75715e"># Target chip (change as needed)</span>
+</span></span><span style="display:flex;"><span>F_CPU    <span style="color:#f92672">=</span> 16000000UL        <span style="color:#75715e"># Clock frequency in Hz</span>
+</span></span><span style="display:flex;"><span>TARGET   <span style="color:#f92672">=</span> main              <span style="color:#75715e"># Output name (from main.c)</span>
+</span></span><span style="display:flex;"><span>SRC      <span style="color:#f92672">=</span> <span style="color:#66d9ef">$(</span>wildcard *.c<span style="color:#66d9ef">)</span>   <span style="color:#75715e"># All .c files in current dir</span>
+</span></span><span style="display:flex;"><span>PROGRAMMER <span style="color:#f92672">=</span> avrispmkII      <span style="color:#75715e"># AVRISP mkII</span>
+</span></span><span style="display:flex;"><span>PORT     <span style="color:#f92672">=</span> usb               <span style="color:#75715e"># mkII uses USB (no serial port needed)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- Tools ----
+</span></span></span><span style="display:flex;"><span>CC       <span style="color:#f92672">=</span> avr-gcc
+</span></span><span style="display:flex;"><span>OBJCOPY  <span style="color:#f92672">=</span> avr-objcopy
+</span></span><span style="display:flex;"><span>SIZE     <span style="color:#f92672">=</span> avr-size
+</span></span><span style="display:flex;"><span>AVRDUDE  <span style="color:#f92672">=</span> avrdude
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- Flags ----
+</span></span></span><span style="display:flex;"><span>CFLAGS   <span style="color:#f92672">=</span> -mmcu<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>MCU<span style="color:#66d9ef">)</span> -DF_CPU<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>F_CPU<span style="color:#66d9ef">)</span> -Os -Wall -std<span style="color:#f92672">=</span>gnu99
+</span></span><span style="display:flex;"><span>LDFLAGS  <span style="color:#f92672">=</span> -mmcu<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>MCU<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- Derived ----
+</span></span></span><span style="display:flex;"><span>OBJ      <span style="color:#f92672">=</span> <span style="color:#66d9ef">$(</span>SRC:.c<span style="color:#f92672">=</span>.o<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>ELF      <span style="color:#f92672">=</span> <span style="color:#66d9ef">$(</span>TARGET<span style="color:#66d9ef">)</span>.elf
+</span></span><span style="display:flex;"><span>HEX      <span style="color:#f92672">=</span> <span style="color:#66d9ef">$(</span>TARGET<span style="color:#66d9ef">)</span>.hex
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- Default target ----
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">all</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">$(</span>HEX<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- Compile + link ----
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">$(ELF)</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">$(</span>OBJ<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">$(</span>CC<span style="color:#66d9ef">)</span> <span style="color:#66d9ef">$(</span>LDFLAGS<span style="color:#66d9ef">)</span> -o $@ $^
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">%.o</span><span style="color:#f92672">:</span> %.c
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">$(</span>CC<span style="color:#66d9ef">)</span> <span style="color:#66d9ef">$(</span>CFLAGS<span style="color:#66d9ef">)</span> -c -o $@ $&lt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- Create hex ----
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">$(HEX)</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">$(</span>ELF<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">$(</span>OBJCOPY<span style="color:#66d9ef">)</span> -O ihex -R .eeprom $&lt; $@
+</span></span><span style="display:flex;"><span>	@echo <span style="color:#e6db74">&#34;---- Size ----&#34;</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">$(</span>SIZE<span style="color:#66d9ef">)</span> --mcu<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>MCU<span style="color:#66d9ef">)</span> --format<span style="color:#f92672">=</span>avr <span style="color:#66d9ef">$(</span>ELF<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- Upload via AVRISP mkII ----
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">upload</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">$(</span>HEX<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">$(</span>AVRDUDE<span style="color:#66d9ef">)</span> -c <span style="color:#66d9ef">$(</span>PROGRAMMER<span style="color:#66d9ef">)</span> -p <span style="color:#66d9ef">$(</span>MCU<span style="color:#66d9ef">)</span> -P <span style="color:#66d9ef">$(</span>PORT<span style="color:#66d9ef">)</span> -U flash:w:<span style="color:#66d9ef">$(</span>HEX<span style="color:#66d9ef">)</span>:i
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- Fuse read (sanity check) ----
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">fuses</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">$(</span>AVRDUDE<span style="color:#66d9ef">)</span> -c <span style="color:#66d9ef">$(</span>PROGRAMMER<span style="color:#66d9ef">)</span> -p <span style="color:#66d9ef">$(</span>MCU<span style="color:#66d9ef">)</span> -P <span style="color:#66d9ef">$(</span>PORT<span style="color:#66d9ef">)</span> -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ---- Clean ----
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">clean</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>	rm -f <span style="color:#66d9ef">$(</span>OBJ<span style="color:#66d9ef">)</span> <span style="color:#66d9ef">$(</span>ELF<span style="color:#66d9ef">)</span> <span style="color:#66d9ef">$(</span>HEX<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">.PHONY</span><span style="color:#f92672">:</span> all upload fuses clean</span></span></code></pre></div>
+</div>
+</li>
+<li>
+<p>Arduino Serial Upload</p>
 <div class="src src-make">
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-make" data-lang="make"><span style="display:flex;"><span>MCU <span style="color:#f92672">=</span> atmega328p
 </span></span><span style="display:flex;"><span>F_CPU <span style="color:#f92672">=</span> 16000000UL
-</span></span><span style="display:flex;"><span>PROGRAMMER <span style="color:#f92672">=</span> arduino
-</span></span><span style="display:flex;"><span>PORT <span style="color:#f92672">=</span> /dev/ttyUSB0
+</span></span><span style="display:flex;"><span>PROGRAMMER <span style="color:#f92672">=</span> arduino 
+</span></span><span style="display:flex;"><span>PORT <span style="color:#f92672">=</span> /dev/ttyUSB0 <span style="color:#66d9ef">if</span> arduino <span style="color:#f92672">(</span>serial programming<span style="color:#f92672">)</span>
 </span></span><span style="display:flex;"><span>BAUD <span style="color:#f92672">=</span> <span style="color:#ae81ff">115200</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>CC <span style="color:#f92672">=</span> avr-gcc
@@ -258,6 +322,8 @@ Upload automation with makefile
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">clean</span><span style="color:#f92672">:</span>
 </span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">rm</span> <span style="color:#960050;background-color:#1e0010">-f</span> <span style="color:#960050;background-color:#1e0010">*.elf</span> <span style="color:#960050;background-color:#1e0010">*.hex</span></span></span></code></pre></div>
 </div>
+</li>
+</ul>
 </li>
 <li>To upload: <code class="verbatim">make upload</code> in the folder that got your code and the make file. (with the programmer setup as described above connected to the uploading computer.</li>
 </ul>

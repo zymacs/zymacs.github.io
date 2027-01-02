@@ -18,7 +18,7 @@
 
     int main(){
       // configuring data direction register: pin 0 of port b as output, all else on b as input
-      DDRB = 0X01;
+      DDRB |= (1 << PB0); // (1 << 0X01)
       // defaulting initial state for b0 to off (no output)
       PORTB = 0X0;
       while(1){
@@ -30,7 +30,7 @@
 
 * Code explanatipn
   - Set the crystal oscillating frequency with fcpu.
-  - Include avr/io.h and util/delay.h to make available i/o configuration features and the delay_ms function.
+  - Include avr/io.h and util/delay.h to make available i/o configuration features (DDRB, PB0) and the delay_ms function.
   - Congfiguring port b pin 0 as an output pin with ddrb=0x01.
   - Defaulting portb to off state.
   - Toggling on/off state every 1 second.

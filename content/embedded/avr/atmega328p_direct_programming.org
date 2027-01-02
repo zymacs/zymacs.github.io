@@ -79,30 +79,91 @@
 *** Upload automation with makefile
 
 - Save this to a file under the name /Makefile/. (Same folder with all your code files)
-  #+begin_src make
-  MCU = atmega328p
-  F_CPU = 16000000UL
-  PROGRAMMER = arduino
-  PORT = /dev/ttyUSB0
-  BAUD = 115200
+  - Avr ISP MkII Usb upload
+    #+begin_src make
+        # ============================================================
+    #  AVR Quick Upload Makefile (AVRISP mkII)
+    # ============================================================
 
-  CC = avr-gcc
-  OBJCOPY = avr-objcopy
-  CFLAGS = -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall
+    # ---- User configuration ----
+    MCU      = atmega328p        # Target chip (change as needed)
+    F_CPU    = 16000000UL        # Clock frequency in Hz
+    TARGET   = main              # Output name (from main.c)
+    SRC      = $(wildcard *.c)   # All .c files in current dir
+    PROGRAMMER = avrispmkII      # AVRISP mkII
+    PORT     = usb               # mkII uses USB (no serial port needed)
 
-  all: main.hex
+    # ---- Tools ----
+    CC       = avr-gcc
+    OBJCOPY  = avr-objcopy
+    SIZE     = avr-size
+    AVRDUDE  = avrdude
 
-  main.elf: main.c
-  $(CC) $(CFLAGS) $< -o $@
+    # ---- Flags ----
+    CFLAGS   = -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall -std=gnu99
+    LDFLAGS  = -mmcu=$(MCU)
 
-  main.hex: main.elf
-  $(OBJCOPY) -j .text -j .data -O ihex $< $@
+    # ---- Derived ----
+    OBJ      = $(SRC:.c=.o)
+    ELF      = $(TARGET).elf
+    HEX      = $(TARGET).hex
 
-  flash: main.hex
-  avrdude -c $(PROGRAMMER) -p $(MCU) -P $(PORT) -b $(BAUD) -U flash:w:$<:i
+    # ---- Default target ----
+    all: $(HEX)
 
-  clean:
-  rm -f *.elf *.hex
+    # ---- Compile + link ----
+    $(ELF): $(OBJ)
+    	$(CC) $(LDFLAGS) -o $@ $^
+
+    %.o: %.c
+    	$(CC) $(CFLAGS) -c -o $@ $<
+
+    # ---- Create hex ----
+    $(HEX): $(ELF)
+    	$(OBJCOPY) -O ihex -R .eeprom $< $@
+    	@echo "---- Size ----"
+    	$(SIZE) --mcu=$(MCU) --format=avr $(ELF)
+
+    # ---- Upload via AVRISP mkII ----
+    upload: $(HEX)
+    	$(AVRDUDE) -c $(PROGRAMMER) -p $(MCU) -P $(PORT) -U flash:w:$(HEX):i
+
+    # ---- Fuse read (sanity check) ----
+    fuses:
+    	$(AVRDUDE) -c $(PROGRAMMER) -p $(MCU) -P $(PORT) -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
+
+    # ---- Clean ----
+    clean:
+    	rm -f $(OBJ) $(ELF) $(HEX)
+
+    .PHONY: all upload fuses clean
+
+  #+end_src
+  - Arduino Serial Upload
+    #+begin_src make
+    MCU = atmega328p
+    F_CPU = 16000000UL
+    PROGRAMMER = arduino 
+    PORT = /dev/ttyUSB0 if arduino (serial programming)
+    BAUD = 115200
+
+    CC = avr-gcc
+    OBJCOPY = avr-objcopy
+    CFLAGS = -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall
+
+    all: main.hex
+
+    main.elf: main.c
+    $(CC) $(CFLAGS) $< -o $@
+
+    main.hex: main.elf
+    $(OBJCOPY) -j .text -j .data -O ihex $< $@
+
+    flash: main.hex
+    avrdude -c $(PROGRAMMER) -p $(MCU) -P $(PORT) -b $(BAUD) -U flash:w:$<:i
+
+    clean:
+    rm -f *.elf *.hex
   #+end_src
 
 - To upload: =make upload= in the folder that got your code and the make file. (with the programmer setup as described above connected to the uploading computer.

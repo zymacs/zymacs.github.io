@@ -63,8 +63,8 @@ Code
 </span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">int</span> <span style="color:#a6e22e">main</span>(){
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// configuring data direction register: pin 0 of port b as output, all else on b as input
-</span></span></span><span style="display:flex;"><span>    DDRB <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>X01;
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// defaulting initial state for b0 to off (no output)
+</span></span></span><span style="display:flex;"><span>    DDRB <span style="color:#f92672">|=</span> (<span style="color:#ae81ff">1</span> <span style="color:#f92672">&lt;&lt;</span> PB0); <span style="color:#75715e">// (1 &lt;&lt; 0X01)
+</span></span></span><span style="display:flex;"><span>    <span style="color:#75715e">// defaulting initial state for b0 to off (no output)
 </span></span></span><span style="display:flex;"><span>    PORTB <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>X0;
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span>(<span style="color:#ae81ff">1</span>){
 </span></span><span style="display:flex;"><span>      PORTB <span style="color:#f92672">^=</span> <span style="color:#ae81ff">0x01</span>;
@@ -81,7 +81,7 @@ Code explanatipn
 <div id="outline-text-headline-3" class="outline-text-2">
 <ul>
 <li>Set the crystal oscillating frequency with fcpu.</li>
-<li>Include avr/io.h and util/delay.h to make available i/o configuration features and the delay_ms function.</li>
+<li>Include avr/io.h and util/delay.h to make available i/o configuration features (DDRB, PB0) and the delay_ms function.</li>
 <li>Congfiguring port b pin 0 as an output pin with ddrb=0x01.</li>
 <li>Defaulting portb to off state.</li>
 <li>Toggling on/off state every 1 second.</li>
