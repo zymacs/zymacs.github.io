@@ -168,4 +168,5 @@
 
 - To upload: =make upload= in the folder that got your code and the make file. (with the programmer setup as described above connected to the uploading computer.
 
-
+* Software setup (windows)
+- Microchip Studio
