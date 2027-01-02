@@ -1,6 +1,6 @@
 #+title: Blinking LED: atmega328p
 #+date: 2027-01-02
-#+tags[]: atmega328p avr project
+#+tags[]: atmega328p avr project leds
 
 
 * Component List
@@ -12,7 +12,7 @@
     
 * Code
   #+begin_src C
-    #define F_CPU 16000000ul
+    #define F_CPU 16000000ul 
     #include <avr/io.h>
     #include <util/delay.h>
 
@@ -30,6 +30,7 @@
 
 * Code explanatipn
   - Set the crystal oscillating frequency with fcpu.
+    - So /delay_ms/ can know after how many cycles to count a time unit.
   - Include avr/io.h and util/delay.h to make available i/o configuration features (DDRB, PB0) and the delay_ms function.
   - Congfiguring port b pin 0 as an output pin with ddrb=0x01.
   - Defaulting portb to off state.

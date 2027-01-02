@@ -19,7 +19,7 @@
     
     
     
-    <br>tags: <a href="/tags/atmega328p/">Atmega328p</a>, <a href="/tags/avr/">Avr</a>, <a href="/tags/project/">Project</a>
+    <br>tags: <a href="/tags/atmega328p/">Atmega328p</a>, <a href="/tags/avr/">Avr</a>, <a href="/tags/project/">Project</a>, <a href="/tags/leds/">Leds</a>
   </p>
 </header>
 <aside><nav id="TableOfContents">
@@ -57,7 +57,7 @@ Code
 </h2>
 <div id="outline-text-headline-2" class="outline-text-2">
 <div class="src src-c">
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>  <span style="color:#75715e">#define F_CPU 16000000ul
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>  <span style="color:#75715e">#define F_CPU 16000000ul 
 </span></span></span><span style="display:flex;"><span>  <span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;avr/io.h&gt;</span><span style="color:#75715e">
 </span></span></span><span style="display:flex;"><span>  <span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;util/delay.h&gt;</span><span style="color:#75715e">
 </span></span></span><span style="display:flex;"><span>
@@ -80,7 +80,12 @@ Code explanatipn
 </h2>
 <div id="outline-text-headline-3" class="outline-text-2">
 <ul>
-<li>Set the crystal oscillating frequency with fcpu.</li>
+<li>
+<p>Set the crystal oscillating frequency with fcpu.</p>
+<ul>
+<li>So <em>delay_ms</em> can know after how many cycles to count a time unit.</li>
+</ul>
+</li>
 <li>Include avr/io.h and util/delay.h to make available i/o configuration features (DDRB, PB0) and the delay_ms function.</li>
 <li>Congfiguring port b pin 0 as an output pin with ddrb=0x01.</li>
 <li>Defaulting portb to off state.</li>
